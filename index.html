@@ -55,8 +55,8 @@
 
             <!-- Fila 2: Botones de Carta y Menú Semanal sin emojis -->
             <div class="flex flex-wrap items-center justify-end gap-2 pt-1 border-t border-stone-100 dark:border-slate-800/80">
-                <button type="button" id="openBarMenuBtn" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
-                    Carta <span id="barCountBadge" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-full bg-amber-600 text-white font-bold">0</span>
+                <button type="button" id="openBarMenuBtn" class="px-3.5 py-2 rounded-xl bg-[#f4ece4] hover:bg-[#e8dacb] dark:bg-[#3a281c] dark:hover:bg-[#4c3525] text-[#5c3d28] dark:text-[#e6d2be] border border-[#d6c2ae] dark:border-[#6e4c35] font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
+                    Carta <span id="barCountBadge" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-full bg-[#5c3d28] text-white font-bold">0</span>
                 </button>
                 <button type="button" id="openPlannerBtn" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-stone-700 dark:text-slate-200 font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
                     Menú Semanal
@@ -69,17 +69,17 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
         <!-- Panel de Búsqueda y Filtros -->
-        <section class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-xs border border-stone-200/80 dark:border-slate-800 mb-6 space-y-4">
+        <section id="filterPanelSection" class="bg-[#fbf8f5] dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-xs border border-[#e4d6c8] dark:border-slate-800 mb-6 space-y-4 transition-colors">
             <!-- Fila 3: Todos, Desayunos, Comidas, Meriendas, Cenas, Picoteo y Postres -->
             <div id="fudyMomentFiltersWrap">
                 <div class="flex flex-wrap gap-1.5" id="momentTabs">
-                    <button type="button" data-moment="todos" class="moment-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-amber-600 text-white shadow-xs cursor-pointer">Todos</button>
-                    <button type="button" data-moment="desayuno" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer">Desayunos</button>
-                    <button type="button" data-moment="comida" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer">Comidas</button>
-                    <button type="button" data-moment="merienda" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer">Meriendas</button>
-                    <button type="button" data-moment="cena" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer">Cenas</button>
-                    <button type="button" data-moment="picoteo" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer">Picoteo</button>
-                    <button type="button" data-moment="postre" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer">Postres</button>
+                    <button type="button" data-moment="todos" class="moment-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#5c3d28] text-white shadow-xs cursor-pointer">Todos</button>
+                    <button type="button" data-moment="desayuno" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#efe6dd] dark:bg-slate-800 text-[#5c3d28] dark:text-slate-300 hover:bg-[#e3d4c5] dark:hover:bg-slate-700 cursor-pointer">Desayunos</button>
+                    <button type="button" data-moment="comida" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#efe6dd] dark:bg-slate-800 text-[#5c3d28] dark:text-slate-300 hover:bg-[#e3d4c5] dark:hover:bg-slate-700 cursor-pointer">Comidas</button>
+                    <button type="button" data-moment="merienda" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#efe6dd] dark:bg-slate-800 text-[#5c3d28] dark:text-slate-300 hover:bg-[#e3d4c5] dark:hover:bg-slate-700 cursor-pointer">Meriendas</button>
+                    <button type="button" data-moment="cena" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#efe6dd] dark:bg-slate-800 text-[#5c3d28] dark:text-slate-300 hover:bg-[#e3d4c5] dark:hover:bg-slate-700 cursor-pointer">Cenas</button>
+                    <button type="button" data-moment="picoteo" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#efe6dd] dark:bg-slate-800 text-[#5c3d28] dark:text-slate-300 hover:bg-[#e3d4c5] dark:hover:bg-slate-700 cursor-pointer">Picoteo</button>
+                    <button type="button" data-moment="postre" class="moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#efe6dd] dark:bg-slate-800 text-[#5c3d28] dark:text-slate-300 hover:bg-[#e3d4c5] dark:hover:bg-slate-700 cursor-pointer">Postres</button>
                 </div>
             </div>
 
@@ -87,22 +87,22 @@
             <div id="pudyContinentBar" class="hidden pt-2 border-t border-sky-200/80 dark:border-sky-900/60">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400" id="pudyExplorerLabel">Explorar recetas por continente</span>
-                    <span class="text-xs text-stone-400 dark:text-slate-400" id="pudyExplorerHint">Países y territorios del mundo</span>
+                    <span class="text-xs text-sky-600/80 dark:text-slate-400" id="pudyExplorerHint">Países y territorios del mundo</span>
                 </div>
                 <div class="flex flex-wrap gap-1.5" id="continentTabs">
                     <button type="button" data-continent="todos" class="continent-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-600 text-white shadow-xs cursor-pointer">Todos</button>
-                    <button type="button" data-continent="europa" class="continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer">Europa</button>
-                    <button type="button" data-continent="asia" class="continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer">Asia</button>
-                    <button type="button" data-continent="america" class="continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer">América</button>
-                    <button type="button" data-continent="africa" class="continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer">África</button>
-                    <button type="button" data-continent="oceania" class="continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer">Oceanía</button>
+                    <button type="button" data-continent="europa" class="continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-50 dark:bg-slate-800 text-sky-800 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-700 cursor-pointer">Europa</button>
+                    <button type="button" data-continent="asia" class="continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-50 dark:bg-slate-800 text-sky-800 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-700 cursor-pointer">Asia</button>
+                    <button type="button" data-continent="america" class="continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-50 dark:bg-slate-800 text-sky-800 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-700 cursor-pointer">América</button>
+                    <button type="button" data-continent="africa" class="continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-50 dark:bg-slate-800 text-sky-800 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-700 cursor-pointer">África</button>
+                    <button type="button" data-continent="oceania" class="continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-50 dark:bg-slate-800 text-sky-800 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-700 cursor-pointer">Oceanía</button>
                 </div>
             </div>
 
             <!-- Fila 4: Buscador limpio sin sugerencias de ingredientes -->
             <div class="relative w-full">
                 <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-lg"></i>
-                <input type="text" id="searchInput" placeholder="Buscar plato o ingrediente..." class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-stone-100/80 dark:bg-slate-800 border border-stone-200/80 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all">
+                <input type="text" id="searchInput" placeholder="Buscar plato o ingrediente..." class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#dccbc0] dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-[#6f4e37]/30 focus:border-[#6f4e37] transition-all">
                 <button type="button" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 dark:hover:text-slate-200 p-1 cursor-pointer" title="Limpiar búsqueda">
                     <i class="ph ph-x-circle text-lg"></i>
                 </button>
@@ -112,7 +112,7 @@
             <div class="flex items-center justify-between sm:justify-start gap-3">
                 <div class="relative w-full sm:w-64">
                     <i class="ph ph-clock absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-base pointer-events-none"></i>
-                    <select id="timeFilterSelect" aria-label="Tiempo de preparación" class="w-full appearance-none pl-9 pr-9 py-2.5 rounded-2xl bg-stone-100/80 dark:bg-slate-800 border border-stone-200/80 dark:border-slate-700 text-xs sm:text-sm font-medium text-stone-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer">
+                    <select id="timeFilterSelect" aria-label="Tiempo de preparación" class="w-full appearance-none pl-9 pr-9 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#dccbc0] dark:border-slate-700 text-xs sm:text-sm font-medium text-stone-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#6f4e37]/30 cursor-pointer">
                         <option value="todos">Cualquier tiempo</option>
                         <option value="rapido">Rápido (≤ 20 min)</option>
                         <option value="medio">Medio (25 - 40 min)</option>
@@ -126,14 +126,14 @@
         <!-- Barra de Resultados y Acción Rápida -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div class="flex items-center gap-2.5">
-                <h2 id="sectionHeading" class="text-lg sm:text-xl font-bold text-stone-800 dark:text-white">Menú Diario Füdy</h2>
-                <span id="resultsCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-stone-200/80 dark:bg-slate-800 text-stone-700 dark:text-slate-300">0</span>
+                <h2 id="sectionHeading" class="text-lg sm:text-xl font-bold text-[#4a3222] dark:text-white">Menú Diario Füdy</h2>
+                <span id="resultsCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#efe6dd] dark:bg-slate-800 text-[#5c3d28] dark:text-slate-300">0</span>
             </div>
             <div class="flex items-center gap-2">
-                <button type="button" id="surpriseMealBtn" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-stone-100 dark:hover:bg-slate-800 text-stone-700 dark:text-slate-200 border border-stone-200 dark:border-slate-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                <button type="button" id="surpriseMealBtn" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-[#f4ece4] dark:hover:bg-slate-800 text-[#5c3d28] dark:text-slate-200 border border-[#d6c2ae] dark:border-slate-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
                     Sugerencia aleatoria
                 </button>
-                <button type="button" id="openAddModalBtn" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer">
+                <button type="button" id="openAddModalBtn" class="px-3.5 py-2 rounded-xl bg-[#5c3d28] hover:bg-[#462e1e] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer">
                     Añadir plato
                 </button>
             </div>
@@ -971,8 +971,18 @@
             const fudyWrap = document.getElementById('fudyMomentFiltersWrap');
             const pudyBar = document.getElementById('pudyContinentBar');
             const heading = document.getElementById('sectionHeading');
+            const countBadge = document.getElementById('resultsCountBadge');
+            const filterSection = document.getElementById('filterPanelSection');
+            const addBtn = document.getElementById('openAddModalBtn');
+            const surpriseBtn = document.getElementById('surpriseMealBtn');
+            const barMenuBtn = document.getElementById('openBarMenuBtn');
+            const barBadge = document.getElementById('barCountBadge');
+            const searchInput = document.getElementById('searchInput');
+            const timeSelect = document.getElementById('timeFilterSelect');
+            const resetBtn = document.getElementById('resetFiltersBtn');
 
             if (isPudyMode) {
+                // Paleta AZUL para Püdy
                 if (logoImg) {
                     logoImg.src = 'Logo_Püdy.png';
                     logoImg.onerror = function() { this.onerror = null; this.src = 'https://placehold.co/180x56/0284c7/ffffff?text=P%C3%BCdy'; };
@@ -981,8 +991,22 @@
                 if (vudyBtn) vudyBtn.classList.remove('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60');
                 if (fudyWrap) fudyWrap.classList.add('hidden');
                 if (pudyBar) pudyBar.classList.remove('hidden');
-                if (heading) heading.textContent = t('heading_pudy');
+
+                if (filterSection) filterSection.className = 'bg-sky-50/70 dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-xs border border-sky-200/80 dark:border-sky-900/60 mb-6 space-y-4 transition-colors';
+                if (heading) {
+                    heading.textContent = t('heading_pudy');
+                    heading.className = 'text-lg sm:text-xl font-bold text-sky-900 dark:text-sky-300';
+                }
+                if (countBadge) countBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300';
+                if (addBtn) addBtn.className = 'px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer';
+                if (surpriseBtn) surpriseBtn.className = 'px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-sky-50 dark:hover:bg-slate-800 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs sm:text-sm font-semibold transition-colors cursor-pointer';
+                if (barMenuBtn) barMenuBtn.className = 'px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 font-semibold text-xs sm:text-sm transition-colors cursor-pointer';
+                if (barBadge) barBadge.className = 'ml-1 px-1.5 py-0.5 text-[11px] rounded-full bg-sky-600 text-white font-bold';
+                if (searchInput) searchInput.className = 'w-full pl-10 pr-10 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all';
+                if (timeSelect) timeSelect.className = 'w-full appearance-none pl-9 pr-9 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-xs sm:text-sm font-medium text-sky-900 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500/30 cursor-pointer';
+                if (resetBtn) resetBtn.className = 'px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition-colors cursor-pointer';
             } else if (isVudyMode) {
+                // Paleta VERDE para Vüdy
                 if (logoImg) {
                     logoImg.src = 'Logo_Vüdy.png';
                     logoImg.onerror = function() { this.onerror = null; this.src = 'https://placehold.co/180x56/059669/ffffff?text=V%C3%BCdy'; };
@@ -991,18 +1015,46 @@
                 if (pudyBtn) pudyBtn.classList.remove('border-sky-500', 'bg-sky-50', 'dark:bg-sky-950/60');
                 if (fudyWrap) fudyWrap.classList.remove('hidden');
                 if (pudyBar) pudyBar.classList.add('hidden');
-                if (heading) heading.textContent = t('heading_vudy');
+
+                if (filterSection) filterSection.className = 'bg-emerald-50/70 dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-xs border border-emerald-200/80 dark:border-emerald-900/60 mb-6 space-y-4 transition-colors';
+                if (heading) {
+                    heading.textContent = t('heading_vudy');
+                    heading.className = 'text-lg sm:text-xl font-bold text-emerald-900 dark:text-emerald-300';
+                }
+                if (countBadge) countBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300';
+                if (addBtn) addBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer';
+                if (surpriseBtn) surpriseBtn.className = 'px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-slate-800 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm font-semibold transition-colors cursor-pointer';
+                if (barMenuBtn) barMenuBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold text-xs sm:text-sm transition-colors cursor-pointer';
+                if (barBadge) barBadge.className = 'ml-1 px-1.5 py-0.5 text-[11px] rounded-full bg-emerald-600 text-white font-bold';
+                if (searchInput) searchInput.className = 'w-full pl-10 pr-10 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all';
+                if (timeSelect) timeSelect.className = 'w-full appearance-none pl-9 pr-9 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 text-xs sm:text-sm font-medium text-emerald-900 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 cursor-pointer';
+                if (resetBtn) resetBtn.className = 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors cursor-pointer';
             } else {
+                // Paleta MARRÓN (claros y oscuros) para Füdy
                 if (logoImg) {
                     logoImg.src = 'Logo_Füdy.png';
-                    logoImg.onerror = function() { this.onerror = null; this.src = 'https://placehold.co/180x56/d97706/ffffff?text=F%C3%BCdy'; };
+                    logoImg.onerror = function() { this.onerror = null; this.src = 'https://placehold.co/180x56/5c3d28/ffffff?text=F%C3%BCdy'; };
                 }
                 if (vudyBtn) vudyBtn.classList.remove('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60');
                 if (pudyBtn) pudyBtn.classList.remove('border-sky-500', 'bg-sky-50', 'dark:bg-sky-950/60');
                 if (fudyWrap) fudyWrap.classList.remove('hidden');
                 if (pudyBar) pudyBar.classList.add('hidden');
-                if (heading) heading.textContent = t('heading_fudy');
+
+                if (filterSection) filterSection.className = 'bg-[#fbf8f5] dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-xs border border-[#e4d6c8] dark:border-slate-800 mb-6 space-y-4 transition-colors';
+                if (heading) {
+                    heading.textContent = t('heading_fudy');
+                    heading.className = 'text-lg sm:text-xl font-bold text-[#4a3222] dark:text-[#e6d2be]';
+                }
+                if (countBadge) countBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#efe6dd] dark:bg-[#3a281c] text-[#5c3d28] dark:text-[#e6d2be]';
+                if (addBtn) addBtn.className = 'px-3.5 py-2 rounded-xl bg-[#5c3d28] hover:bg-[#462e1e] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer';
+                if (surpriseBtn) surpriseBtn.className = 'px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-[#f4ece4] dark:hover:bg-slate-800 text-[#5c3d28] dark:text-[#e6d2be] border border-[#d6c2ae] dark:border-[#6e4c35] text-xs sm:text-sm font-semibold transition-colors cursor-pointer';
+                if (barMenuBtn) barMenuBtn.className = 'px-3.5 py-2 rounded-xl bg-[#f4ece4] hover:bg-[#e8dacb] dark:bg-[#3a281c] dark:hover:bg-[#4c3525] text-[#5c3d28] dark:text-[#e6d2be] border border-[#d6c2ae] dark:border-[#6e4c35] font-semibold text-xs sm:text-sm transition-colors cursor-pointer';
+                if (barBadge) barBadge.className = 'ml-1 px-1.5 py-0.5 text-[11px] rounded-full bg-[#5c3d28] text-white font-bold';
+                if (searchInput) searchInput.className = 'w-full pl-10 pr-10 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#dccbc0] dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-[#6f4e37]/30 focus:border-[#6f4e37] transition-all';
+                if (timeSelect) timeSelect.className = 'w-full appearance-none pl-9 pr-9 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#dccbc0] dark:border-slate-700 text-xs sm:text-sm font-medium text-[#4a3222] dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#6f4e37]/30 cursor-pointer';
+                if (resetBtn) resetBtn.className = 'px-4 py-2 rounded-xl bg-[#5c3d28] hover:bg-[#462e1e] text-white text-sm font-semibold transition-colors cursor-pointer';
             }
+            refreshMomentTabStyles();
         }
 
         function resolveMealDisplay(meal) {
@@ -1076,23 +1128,42 @@
                 const inBar = (barMenu[section] || []).includes(m.id);
 
                 const topTag = isPudyMode
-                    ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60">${m.country} · ${I18N[currentLang].continents[m.continent] || m.continent}</span>`
-                    : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">${I18N[currentLang].moments[m.moment] || m.moment}</span>`;
+                    ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">${m.country} · ${I18N[currentLang].continents[m.continent] || m.continent}</span>`
+                    : isVudyMode
+                        ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">${I18N[currentLang].moments[m.moment] || m.moment}</span>`
+                        : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#f4ece4] dark:bg-[#3a281c] text-[#5c3d28] dark:text-[#e6d2be] border border-[#dccbc0] dark:border-[#6e4c35]">${I18N[currentLang].moments[m.moment] || m.moment}</span>`;
 
                 const plantBadge = m.isPlantBased
-                    ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">${t('vegan_badge')}</span>`
+                    ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">${t('vegan_badge')}</span>`
                     : '';
 
                 const vudyCardBtn = (m.hasVudyAlt && !isVudyMode)
-                    ? `<button type="button" data-action="toggle-card-vudy" data-id="${m.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${m.isUsingAlt ? 'bg-stone-200 dark:bg-slate-700 text-stone-700 dark:text-slate-200' : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'}">${m.isUsingAlt ? t('vudy_on_card') : t('vudy_off_card')}</button>`
+                    ? `<button type="button" data-action="toggle-card-vudy" data-id="${m.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${m.isUsingAlt ? 'bg-[#e8dacb] dark:bg-slate-700 text-[#4a3222] dark:text-slate-200' : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'}">${m.isUsingAlt ? t('vudy_on_card') : t('vudy_off_card')}</button>`
                     : '';
+
+                const barBtnActiveClass = isVudyMode ? 'bg-emerald-600 text-white' : 'bg-[#5c3d28] text-white';
+                const barBtnIdleClass = isVudyMode
+                    ? 'bg-emerald-50 hover:bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-slate-200'
+                    : 'bg-[#f4ece4] hover:bg-[#e8dacb] dark:bg-slate-800 text-[#5c3d28] dark:text-slate-200';
 
                 const barActionBtn = !isPudyMode
-                    ? `<button type="button" data-action="toggle-bar" data-id="${m.id}" class="px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${inBar ? 'bg-amber-600 text-white' : 'bg-stone-100 hover:bg-stone-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-stone-700 dark:text-slate-200'}">${inBar ? t('in_bar_btn') : t('add_bar_btn')}</button>`
+                    ? `<button type="button" data-action="toggle-bar" data-id="${m.id}" class="px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${inBar ? barBtnActiveClass : barBtnIdleClass}">${inBar ? t('in_bar_btn') : t('add_bar_btn')}</button>`
                     : '';
 
+                const recipeBtnClass = isPudyMode
+                    ? 'px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors cursor-pointer'
+                    : isVudyMode
+                        ? 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors cursor-pointer'
+                        : 'px-3.5 py-2 rounded-xl bg-[#4a3222] hover:bg-[#352317] dark:bg-[#7c563b] dark:hover:bg-[#66462f] text-white text-xs font-bold transition-colors cursor-pointer';
+
+                const cardBorderClass = isPudyMode
+                    ? 'border-sky-200/80 dark:border-slate-800'
+                    : isVudyMode
+                        ? 'border-emerald-200/80 dark:border-slate-800'
+                        : 'border-[#e4d6c8] dark:border-slate-800';
+
                 return `
-                    <article class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-stone-200/80 dark:border-slate-800 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4">
+                    <article class="bg-white dark:bg-slate-900 rounded-3xl p-5 border ${cardBorderClass} shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4">
                         <div class="space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-1.5">
                                 <div class="flex flex-wrap items-center gap-1.5">
@@ -1114,7 +1185,7 @@
                             </div>
                             <div class="flex items-center gap-2 ml-auto">
                                 ${barActionBtn}
-                                <button type="button" data-action="open-recipe" data-id="${m.id}" class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 dark:bg-amber-600 dark:hover:bg-amber-700 text-white text-xs font-bold transition-colors cursor-pointer">
+                                <button type="button" data-action="open-recipe" data-id="${m.id}" class="${recipeBtnClass}">
                                     ${t('recipe_btn')}
                                 </button>
                             </div>
@@ -1283,34 +1354,58 @@
             const searchInput = document.getElementById('searchInput');
             if (searchInput) searchInput.placeholder = t('search_placeholder');
 
-            const timeSel = document.getElementById('timeFilterSelect');
-            if (timeSel && timeSel.options.length >= 4) {
-                timeSel.options[0].text = t('time_all');
-                timeSel.options[1].text = t('time_fast');
-                timeSel.options[2].text = t('time_medium');
-                timeSel.options[3].text = t('time_slow');
+            const timeSelect = document.getElementById('timeFilterSelect');
+            if (timeSelect) {
+                const opts = timeSelect.options;
+                if (opts[0]) opts[0].text = t('time_all');
+                if (opts[1]) opts[1].text = t('time_fast');
+                if (opts[2]) opts[2].text = t('time_medium');
+                if (opts[3]) opts[3].text = t('time_slow');
             }
 
-            document.getElementById('pudyExplorerLabel').textContent = t('pudy_explorer');
-            document.getElementById('pudyExplorerHint').textContent = t('pudy_hint');
-            document.getElementById('surpriseMealBtn').textContent = t('surprise_btn');
-            document.getElementById('openAddModalBtn').textContent = t('add_btn');
-            document.getElementById('emptyStateTitle').textContent = t('empty_title');
-            document.getElementById('emptyStateDesc').textContent = t('empty_desc');
-            document.getElementById('resetFiltersBtn').textContent = t('reset_filters');
+            const pudyLabel = document.getElementById('pudyExplorerLabel');
+            if (pudyLabel) pudyLabel.textContent = t('pudy_explorer');
+
+            const pudyHint = document.getElementById('pudyExplorerHint');
+            if (pudyHint) pudyHint.textContent = t('pudy_hint');
+
+            const surpriseBtn = document.getElementById('surpriseMealBtn');
+            if (surpriseBtn) surpriseBtn.textContent = t('surprise_btn');
+
+            const addBtn = document.getElementById('openAddModalBtn');
+            if (addBtn) addBtn.textContent = t('add_btn');
+
+            const emptyTitle = document.getElementById('emptyStateTitle');
+            if (emptyTitle) emptyTitle.textContent = t('empty_title');
+
+            const emptyDesc = document.getElementById('emptyStateDesc');
+            if (emptyDesc) emptyDesc.textContent = t('empty_desc');
+
+            const resetBtn = document.getElementById('resetFiltersBtn');
+            if (resetBtn) resetBtn.textContent = t('reset_filters');
 
             updateBrandHeaderUI();
             renderMeals();
         }
 
+        function refreshMomentTabStyles() {
+            document.querySelectorAll('.moment-tab').forEach(btn => {
+                const isActive = btn.dataset.moment === activeMoment;
+                if (isVudyMode) {
+                    btn.className = isActive
+                        ? 'moment-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emerald-600 text-white shadow-xs cursor-pointer'
+                        : 'moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emerald-50 dark:bg-slate-800 text-emerald-800 dark:text-slate-300 hover:bg-emerald-100 dark:hover:bg-slate-700 cursor-pointer';
+                } else {
+                    btn.className = isActive
+                        ? 'moment-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#5c3d28] text-white shadow-xs cursor-pointer'
+                        : 'moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#efe6dd] dark:bg-slate-800 text-[#5c3d28] dark:text-slate-300 hover:bg-[#e3d4c5] dark:hover:bg-slate-700 cursor-pointer';
+                }
+            });
+        }
+
         function setActiveMomentTab(moment) {
             activeMoment = moment;
-            document.querySelectorAll('.moment-tab').forEach(btn => {
-                const isActive = btn.dataset.moment === moment;
-                btn.className = isActive
-                    ? 'moment-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-amber-600 text-white shadow-xs cursor-pointer'
-                    : 'moment-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer';
-            });
+            refreshMomentTabStyles();
             renderMeals();
         }
 
@@ -1320,7 +1415,7 @@
                 const isActive = btn.dataset.continent === continent;
                 btn.className = isActive
                     ? 'continent-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-600 text-white shadow-xs cursor-pointer'
-                    : 'continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer';
+                    : 'continent-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-50 dark:bg-slate-800 text-sky-800 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-700 cursor-pointer';
             });
             renderMeals();
         }
