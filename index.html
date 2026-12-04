@@ -51,26 +51,16 @@
   <header id="mainHeader" class="sticky top-0 z-30 bg-stone-900 text-stone-100 border-b border-stone-800 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Marca + Logos Füdy / Vüdy -->
-        <div class="flex items-center space-x-3">
-          <div class="relative w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center overflow-hidden shrink-0">
-            <img id="brandLogoImg" src="logo-fudy.png" alt="Logo Füdy"
-              class="w-full h-full object-cover"
-              onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');" />
-            <span id="brandLogoFallback" class="text-xl font-extrabold text-amber-400">Fü</span>
-          </div>
-          <div>
-            <div class="flex items-center space-x-2">
-              <h1 id="brandTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Füdy</h1>
-              <span id="vudyBadgeTag" class="hidden text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                Vüdy
-              </span>
-            </div>
-            <p id="brandSubtitle" class="text-xs text-stone-400">Cocina de Casa</p>
-          </div>
-        </div>
+        <!-- Marca con Logo dinámico: Logo_Füdy.png / Logo_Vüdy.png / Logo_Püdy.png -->
+        <button type="button" id="brandLogoBtn" title="Volver a Füdy"
+          class="flex items-center focus:outline-none group shrink-0">
+          <img id="brandLogoImg" src="Logo_Füdy.png" alt="Logo Füdy"
+            class="h-11 sm:h-12 w-auto object-contain rounded-xl transition-transform duration-200 group-hover:scale-105"
+            onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');" />
+          <span id="brandLogoFallback" class="hidden px-3 py-1.5 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-xl font-extrabold text-amber-400">Füdy</span>
+        </button>
 
-        <!-- Esquina Superior Derecha: Idioma + Vüdy + Añadir Plato -->
+        <!-- Esquina Superior Derecha: Idioma + Boton_Vüdy.png + Boton_Püdy.png + Añadir Plato -->
         <div class="flex items-center space-x-2 sm:space-x-3">
           <button type="button" id="langSwitchBtn"
             class="flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-800 hover:bg-stone-700 text-stone-100 border border-stone-700 transition-all shadow-sm">
@@ -78,12 +68,20 @@
             <span id="langSwitchLabel">EN</span>
           </button>
 
-          <button type="button" id="vudyToggleBtn"
-            class="flex items-center space-x-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 transition-all shadow-sm">
-            <img id="vudyLogoImg" src="logo-vudy.png" alt="Logo Vüdy"
-              class="w-5 h-5 rounded-full object-cover hidden"
-              onerror="this.classList.add('hidden')" />
-            <span id="vudyBtnText">Vüdy: OFF</span>
+          <button type="button" id="vudyToggleBtn" title="Modo Vüdy (100% Vegano)"
+            class="flex items-center justify-center p-1 rounded-xl bg-stone-800/80 hover:bg-stone-700 border border-stone-700 transition-all shadow-sm">
+            <img id="vudyBtnImg" src="Boton_Vüdy.png" alt="Botón Vüdy"
+              class="h-8 sm:h-9 w-auto object-contain rounded-lg"
+              onerror="this.classList.add('hidden'); document.getElementById('vudyBtnText').classList.remove('hidden');" />
+            <span id="vudyBtnText" class="hidden px-2.5 py-1 text-xs sm:text-sm font-bold text-stone-200">Vüdy</span>
+          </button>
+
+          <button type="button" id="pudyToggleBtn" title="Sección Püdy (Recetas del Mundo)"
+            class="flex items-center justify-center p-1 rounded-xl bg-stone-800/80 hover:bg-stone-700 border border-stone-700 transition-all shadow-sm">
+            <img id="pudyBtnImg" src="Boton_Püdy.png" alt="Botón Püdy"
+              class="h-8 sm:h-9 w-auto object-contain rounded-lg"
+              onerror="this.classList.add('hidden'); document.getElementById('pudyBtnText').classList.remove('hidden');" />
+            <span id="pudyBtnText" class="hidden px-2.5 py-1 text-xs sm:text-sm font-bold text-sky-300">Püdy</span>
           </button>
 
           <button type="button" id="openAddDishBtn"
@@ -94,25 +92,13 @@
         </div>
       </div>
 
-      <!-- Barra secundaria: Carta de Bar, Chef Füdy, Püdy, ¿Qué preparo?, Menú Semanal -->
+      <!-- Barra secundaria: Carta de Bar, ¿Qué preparo?, Menú Semanal -->
       <div id="secondaryNavBar" class="mt-3 pt-3 border-t border-stone-800 flex items-center gap-2 overflow-x-auto no-scrollbar">
         <button type="button" id="openBarMenuBtn"
           class="shrink-0 flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-800 hover:bg-stone-700 text-amber-300 border border-amber-500/30 transition-all">
           <span>🍸</span>
           <span id="barMenuBtnLabel">Carta de Bar</span>
           <span id="barMenuBadge" class="bg-amber-500/20 text-amber-200 text-[11px] px-1.5 py-0.5 rounded-full font-bold">0</span>
-        </button>
-
-        <button type="button" id="quickChefBtn"
-          class="shrink-0 flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-600/25 hover:bg-amber-600/40 text-amber-200 border border-amber-500/40 transition-all">
-          <span>✨</span>
-          <span id="chefBtnLabel">Chef Füdy</span>
-        </button>
-
-        <button type="button" id="quickPudyBtn"
-          class="shrink-0 flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600/25 hover:bg-sky-600/40 text-sky-200 border border-sky-400/40 transition-all">
-          <span>🌍</span>
-          <span id="pudyBtnLabel">Püdy</span>
         </button>
 
         <button type="button" id="openRandomBtn"
@@ -138,8 +124,6 @@
         <button type="button" data-moment="cena" class="moment-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition-all">🌙 Cenas</button>
         <button type="button" data-moment="picoteo" class="moment-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition-all">🍸 Picoteos</button>
         <button type="button" data-moment="postre" class="moment-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition-all">🍫 Postres</button>
-        <button type="button" data-moment="narcissist" class="moment-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-800 text-amber-300 hover:bg-stone-700 transition-all">✨ Chef Füdy</button>
-        <button type="button" data-moment="pudy" class="moment-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-800 text-sky-300 hover:bg-stone-700 transition-all">🌍 Püdy</button>
       </nav>
     </div>
   </header>
@@ -1824,34 +1808,54 @@
       const body = document.body;
       const header = document.getElementById("mainHeader");
       const vudyBtn = document.getElementById("vudyToggleBtn");
-      const vudyBtnText = document.getElementById("vudyBtnText");
-      const vudyBadgeTag = document.getElementById("vudyBadgeTag");
-      const vudyLogoImg = document.getElementById("vudyLogoImg");
+      const pudyBtn = document.getElementById("pudyToggleBtn");
+      const brandLogoImg = document.getElementById("brandLogoImg");
+      const brandLogoFallback = document.getElementById("brandLogoFallback");
       const langLabel = document.getElementById("langSwitchLabel");
 
       if (langLabel) langLabel.textContent = currentLang === "es" ? "EN" : "ES";
 
+      // Cambiar logo principal según modo activo: Logo_Püdy.png, Logo_Vüdy.png o Logo_Füdy.png
+      let targetLogo = "Logo_Füdy.png";
+      let fallbackText = "Füdy";
+      if (activeMoment === "pudy") {
+        targetLogo = "Logo_Püdy.png";
+        fallbackText = "Püdy";
+      } else if (globalVeganMode) {
+        targetLogo = "Logo_Vüdy.png";
+        fallbackText = "Vüdy";
+      }
+
+      if (brandLogoImg) {
+        if (brandLogoImg.getAttribute("src") !== targetLogo) {
+          brandLogoImg.classList.remove("hidden");
+          if (brandLogoFallback) brandLogoFallback.classList.add("hidden");
+          brandLogoImg.setAttribute("src", targetLogo);
+        }
+        brandLogoImg.alt = `Logo ${fallbackText}`;
+      }
+      if (brandLogoFallback) {
+        brandLogoFallback.textContent = fallbackText;
+      }
+
       if (globalVeganMode) {
         body.classList.add("vudy-active");
         if (header) header.className = "sticky top-0 z-30 bg-emerald-950 text-emerald-50 border-b border-emerald-800 transition-colors duration-300";
-        if (vudyBtn) vudyBtn.className = "flex items-center space-x-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-emerald-950 border border-emerald-300 transition-all shadow-sm";
-        if (vudyBtnText) vudyBtnText.textContent = "Vüdy: ON";
-        if (vudyBadgeTag) vudyBadgeTag.classList.remove("hidden");
-        if (vudyLogoImg) vudyLogoImg.classList.remove("hidden");
+        if (vudyBtn) vudyBtn.className = "flex items-center justify-center p-1 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/40 border-2 border-emerald-400 ring-2 ring-emerald-400/40 transition-all shadow-sm";
       } else {
         body.classList.remove("vudy-active");
         if (header) header.className = "sticky top-0 z-30 bg-stone-900 text-stone-100 border-b border-stone-800 transition-colors duration-300";
-        if (vudyBtn) vudyBtn.className = "flex items-center space-x-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 transition-all shadow-sm";
-        if (vudyBtnText) vudyBtnText.textContent = "Vüdy: OFF";
-        if (vudyBadgeTag) vudyBadgeTag.classList.add("hidden");
-        if (vudyLogoImg) vudyLogoImg.classList.add("hidden");
+        if (vudyBtn) vudyBtn.className = "flex items-center justify-center p-1 rounded-xl bg-stone-800/80 hover:bg-stone-700 border border-stone-700 transition-all shadow-sm";
       }
 
-      document.getElementById("brandSubtitle").textContent = globalVeganMode ? t("subtitleVegan") : t("subtitleRegular");
+      if (pudyBtn) {
+        pudyBtn.className = activeMoment === "pudy"
+          ? "flex items-center justify-center p-1 rounded-xl bg-sky-500/30 hover:bg-sky-500/40 border-2 border-sky-400 ring-2 ring-sky-400/40 transition-all shadow-sm"
+          : "flex items-center justify-center p-1 rounded-xl bg-stone-800/80 hover:bg-stone-700 border border-stone-700 transition-all shadow-sm";
+      }
+
       document.getElementById("addDishBtnLabel").textContent = t("addDishBtn");
       document.getElementById("barMenuBtnLabel").textContent = t("barMenuBtn");
-      document.getElementById("chefBtnLabel").textContent = t("chefBtn");
-      document.getElementById("pudyBtnLabel").textContent = t("pudyBtn");
       document.getElementById("randomBtnLabel").textContent = t("randomBtn");
       document.getElementById("weeklyBtnLabel").textContent = t("weeklyBtn");
       document.getElementById("searchInput").placeholder = t("searchPlaceholder");
@@ -2309,8 +2313,23 @@
       document.getElementById("vudyToggleBtn")?.addEventListener("click", () => {
         globalVeganMode = !globalVeganMode;
         perDishVeganOverrides = {};
+        if (activeMoment === "pudy") {
+          activeMoment = "all";
+        }
         renderMenu();
         showToast(globalVeganMode ? t("toastVudyOn") : t("toastVudyOff"));
+      });
+
+      document.getElementById("pudyToggleBtn")?.addEventListener("click", () => {
+        activeMoment = activeMoment === "pudy" ? "all" : "pudy";
+        activeContinent = "all";
+        renderMenu();
+      });
+
+      document.getElementById("brandLogoBtn")?.addEventListener("click", () => {
+        activeMoment = "all";
+        activeContinent = "all";
+        renderMenu();
       });
 
       document.querySelectorAll(".moment-tab").forEach(tab => {
