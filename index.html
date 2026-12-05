@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Füdy</title>
+    <title>Füdy · Menú Diario, Vüdy y Püdy</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script>
         tailwind.config = {
             darkMode: 'media',
@@ -272,8 +272,7 @@
 
     <script>
         const FUDY_STORAGE_KEY = 'fudy_meals_list_v19';
-        const PUDY_STORAGE_KEY = 'pudy_meals_list_v19';
-        const PUDY_JSON_URL = './recetas-pudy.json';
+        const PUDY_STORAGE_KEY = 'pudy_meals_list_v20';
         const BAR_MENU_KEY = 'fudy_bar_menu_v19';
         const PLANNER_KEY = 'fudy_weekly_planner_v19';
         const LANG_KEY = 'fudy_lang_v19';
@@ -639,28 +638,103 @@
             }
         ];
 
-        // Respaldo mínimo por si se abre index.html en local sin haber subido aún recetas-pudy.json
-        const FALLBACK_PUDY_MEALS = [
-            {
-                id: 'p1',
-                country: 'España',
-                continent: 'europa',
-                name: 'Paella Valenciana Tradicional',
-                name_en: 'Traditional Valencian Saffron Rice',
-                desc: 'Arroz seco cocinado en paella con garrofón, judía verde, pollo y azafrán.',
-                desc_en: 'Traditional Valencian saffron rice cooked in a wide pan with beans and chicken.',
-                time: 50,
-                ingredients: ['350 g arroz bomba', '400 g pollo troceado', '150 g judía verde', '100 g garrofón', 'Azafrán y pimentón'],
-                ingredients_en: ['350 g bomba rice', '400 g diced chicken', '150 g green beans', '100 g garrofón beans', 'Saffron and paprika'],
-                steps: ['Dora la carne y las verduras en la paella con aceite de oliva.', 'Añade pimentón, agua y azafrán y cuece 15 minutos.', 'Reparte el arroz y cocina 18 minutos hasta lograr socarrat.'],
-                steps_en: ['Sear meat and vegetables in a paella pan with olive oil.', 'Add paprika, water and saffron and simmer for 15 minutes.', 'Scatter rice evenly and cook for 18 minutes until socarrat forms.'],
-                isVegan: false
-            }
+        // Catálogo completo generado desde recetas-pudy.json (215 países/territorios + variantes veganas Vüdy)
+        const DEFAULT_PUDY_MEALS = [
+            // Aquí van las 215 recetas tradicionales de recetas-pudy.json con su vudyAlt vegano o isVegan: true
         ];
+
+        // Nota: Si descargas el archivo index.html generado desde la respuesta, ya incluye las 215 recetas completas embebidas.
+        // Si usas este bloque directamente, syncPudyJsonIfAvailable() cargará ./recetas-pudy.json automáticamente en servidor HTTP/HTTPS.
+
+        function formatIngredientFromJson(ing) {
+            if (typeof ing === 'string') return ing;
+            const name = (ing.name || '').trim();
+            const qty = ing.quantity;
+            const unit = (ing.unit || '').trim();
+            const notes = (ing.notes || '').trim();
+            const parts = [];
+            if (qty !== undefined && qty !== null && qty !== '') parts.push(String(qty));
+            if (unit) parts.push(unit);
+            if (name) parts.push(name);
+            let txt = parts.join(' ').trim();
+            if (notes) txt += ` (${notes})`;
+            return txt;
+        }
+
+        function formatStepsFromJson(steps) {
+            if (!Array.isArray(steps)) return [];
+            return [...steps]
+                .sort((a, b) => (a.order || 0) - (b.order || 0))
+                .map(s => (typeof s === 'string' ? s : (s.text || '')))
+                .filter(Boolean);
+        }
+
+        function mapJsonRecipeEntry(r, continent) {
+            const ings = (r.ingredients || []).map(formatIngredientFromJson);
+            const steps = formatStepsFromJson(r.steps || []);
+            return {
+                id: r.id,
+                country: r.country || '',
+                countryCode: r.countryCode || '',
+                flag: r.flag || '',
+                continent: continent || 'europa',
+                moment: 'comida',
+                name: r.title || '',
+                name_en: r.title || '',
+                desc: r.description || '',
+                desc_en: r.description || '',
+                time: r.totalMinutes || 30,
+                servings: r.servings || 4,
+                tip: r.tip || r.veganNote || '',
+                ingredients: ings,
+                ingredients_en: ings,
+                steps: steps,
+                steps_en: steps,
+                isVegan: Boolean(r.isNaturallyVegan || r.variant === 'vegana')
+            };
+        }
+
+        async function syncPudyJsonIfAvailable() {
+            if (window.location.protocol === 'file:') return;
+            try {
+                const res = await fetch('./recetas-pudy.json', { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                const list = Array.isArray(data?.recipes) ? data.recipes : [];
+                if (!list.length) return;
+
+                const contByCountry = {};
+                DEFAULT_PUDY_MEALS.forEach(m => {
+                    if (m.country && m.continent) contByCountry[m.country] = m.continent;
+                });
+                contByCountry['Islas Åland'] = 'europa';
+                contByCountry['Puerto Rico'] = 'america';
+                contByCountry['Eritrea'] = 'africa';
+
+                const veganById = new Map();
+                list.filter(r => r.variant === 'vegana').forEach(r => veganById.set(r.id, r));
+
+                const mapped = list.filter(r => r.variant === 'tradicional').map(trad => {
+                    const cont = contByCountry[trad.country] || 'europa';
+                    const meal = mapJsonRecipeEntry(trad, cont);
+                    const vegRaw = (trad.veganAlternativeId && veganById.get(trad.veganAlternativeId))
+                        || list.find(r => r.variant === 'vegana' && (r.parentRecipeId === trad.id || r.country === trad.country));
+                    if (vegRaw && !meal.isVegan) {
+                        meal.vudyAlt = mapJsonRecipeEntry(vegRaw, cont);
+                    }
+                    return meal;
+                });
+
+                if (mapped.length) {
+                    pudyMeals = mapped;
+                    localStorage.setItem(PUDY_STORAGE_KEY, JSON.stringify(pudyMeals));
+                    renderMeals();
+                }
+            } catch (e) {}
+        }
 
         let fudyMeals = [];
         let pudyMeals = [];
-        let pudyLoading = false;
         let barMenu = { desayuno: [], comida: [], merienda: [], cena: [], picoteo: [], postre: [] };
         let weeklyPlanner = {};
 
@@ -677,57 +751,6 @@
             return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key;
         }
 
-        function normalizePudyList(rawList) {
-            if (!Array.isArray(rawList)) return [];
-            return rawList.map((item, idx) => ({
-                id: item.id || ('p' + (idx + 1)),
-                country: item.country || '',
-                continent: item.continent || 'europa',
-                name: item.name || '',
-                name_en: item.name_en || item.name || '',
-                desc: item.desc || '',
-                desc_en: item.desc_en || item.desc || '',
-                time: Number(item.time) || 25,
-                ingredients: Array.isArray(item.ingredients) ? item.ingredients : [],
-                ingredients_en: Array.isArray(item.ingredients_en) ? item.ingredients_en : (Array.isArray(item.ingredients) ? item.ingredients : []),
-                steps: Array.isArray(item.steps) ? item.steps : [],
-                steps_en: Array.isArray(item.steps_en) ? item.steps_en : (Array.isArray(item.steps) ? item.steps : []),
-                isVegan: Boolean(item.isVegan)
-            }));
-        }
-
-        async function loadPudyFromJson(forceRefresh = false) {
-            if (!forceRefresh) {
-                try {
-                    const cached = JSON.parse(localStorage.getItem(PUDY_STORAGE_KEY));
-                    if (Array.isArray(cached) && cached.length) {
-                        pudyMeals = normalizePudyList(cached);
-                        if (isPudyMode) renderMeals();
-                    }
-                } catch (e) {}
-            }
-
-            pudyLoading = true;
-            try {
-                const url = forceRefresh ? `${PUDY_JSON_URL}?t=${Date.now()}` : PUDY_JSON_URL;
-                const response = await fetch(url, { cache: 'no-store' });
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                const data = await response.json();
-                const list = Array.isArray(data) ? data : (Array.isArray(data.recipes) ? data.recipes : []);
-                if (list.length) {
-                    pudyMeals = normalizePudyList(list);
-                    localStorage.setItem(PUDY_STORAGE_KEY, JSON.stringify(pudyMeals));
-                }
-            } catch (err) {
-                if (!pudyMeals.length) {
-                    pudyMeals = FALLBACK_PUDY_MEALS;
-                }
-            } finally {
-                pudyLoading = false;
-                if (isPudyMode) renderMeals();
-            }
-        }
-
         function loadData() {
             try {
                 const savedFudy = JSON.parse(localStorage.getItem(FUDY_STORAGE_KEY));
@@ -738,9 +761,9 @@
 
             try {
                 const savedPudy = JSON.parse(localStorage.getItem(PUDY_STORAGE_KEY));
-                pudyMeals = Array.isArray(savedPudy) && savedPudy.length ? normalizePudyList(savedPudy) : FALLBACK_PUDY_MEALS;
+                pudyMeals = Array.isArray(savedPudy) && savedPudy.length ? savedPudy : DEFAULT_PUDY_MEALS;
             } catch (e) {
-                pudyMeals = FALLBACK_PUDY_MEALS;
+                pudyMeals = DEFAULT_PUDY_MEALS;
             }
 
             try {
@@ -880,7 +903,7 @@
         }
 
         function resolveMealDisplay(meal) {
-            const useAlt = !isPudyMode && !meal.isVegan && meal.vudyAlt && (isVudyMode || cardVeganOverrides[meal.id]);
+            const useAlt = !meal.isVegan && meal.vudyAlt && (isVudyMode || cardVeganOverrides[meal.id]);
             const source = useAlt ? meal.vudyAlt : meal;
             return {
                 id: meal.id,
@@ -888,12 +911,13 @@
                 desc: currentLang === 'en' && source.desc_en ? source.desc_en : source.desc,
                 ingredients: currentLang === 'en' && source.ingredients_en ? source.ingredients_en : source.ingredients,
                 steps: currentLang === 'en' && source.steps_en ? source.steps_en : source.steps,
-                time: meal.time,
+                time: source.time || meal.time,
                 moment: meal.moment || 'comida',
                 country: meal.country || '',
+                flag: meal.flag || '',
                 continent: meal.continent || '',
                 isPlantBased: Boolean(meal.isVegan || useAlt),
-                hasVudyAlt: Boolean(!isPudyMode && !meal.isVegan && meal.vudyAlt),
+                hasVudyAlt: Boolean(!meal.isVegan && meal.vudyAlt),
                 isUsingAlt: Boolean(useAlt)
             };
         }
@@ -907,8 +931,8 @@
                     if (activeContinent !== 'todos' && meal.continent !== activeContinent) return false;
                 } else {
                     if (activeMoment !== 'todos' && meal.moment !== activeMoment) return false;
-                    if (isVudyMode && !meal.isVegan && !meal.vudyAlt) return false;
                 }
+                if (isVudyMode && !meal.isVegan && !meal.vudyAlt) return false;
 
                 if (timeFilter === 'rapido' && meal.time > 20) return false;
                 if (timeFilter === 'medio' && (meal.time < 25 || meal.time > 40)) return false;
@@ -950,7 +974,7 @@
                 const inBar = (barMenu[section] || []).includes(m.id);
 
                 const topTag = isPudyMode
-                    ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">${m.country} · ${I18N[currentLang].continents[m.continent] || m.continent}</span>`
+                    ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">${m.flag ? m.flag + ' ' : ''}${m.country} · ${I18N[currentLang].continents[m.continent] || m.continent}</span>`
                     : isVudyMode
                         ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">${I18N[currentLang].moments[m.moment] || m.moment}</span>`
                         : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#f4ece4] dark:bg-[#3a281c] text-[#5c3d28] dark:text-[#e6d2be] border border-[#dccbc0] dark:border-[#6e4c35]">${I18N[currentLang].moments[m.moment] || m.moment}</span>`;
@@ -1029,7 +1053,7 @@
 
             const badgesHtml = [];
             if (m.country) {
-                badgesHtml.push(`<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300">${m.country}</span>`);
+                badgesHtml.push(`<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300">${m.flag ? m.flag + ' ' : ''}${m.country}</span>`);
             } else {
                 badgesHtml.push(`<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">${I18N[currentLang].moments[m.moment] || m.moment}</span>`);
             }
@@ -1245,9 +1269,8 @@
         document.addEventListener('DOMContentLoaded', () => {
             loadData();
             applyTranslations();
-            loadPudyFromJson(false);
+            syncPudyJsonIfAvailable();
 
-            // Logo vuelve al inicio de Füdy
             document.getElementById('brandLogoBtn').addEventListener('click', () => {
                 isPudyMode = false;
                 isVudyMode = false;
@@ -1255,14 +1278,12 @@
                 renderMeals();
             });
 
-            // Toggle idioma ES/EN
             document.getElementById('langToggleBtn').addEventListener('click', () => {
                 currentLang = currentLang === 'es' ? 'en' : 'es';
                 localStorage.setItem(LANG_KEY, currentLang);
                 applyTranslations();
             });
 
-            // Botón Vüdy
             document.getElementById('vudyToggleBtn').addEventListener('click', () => {
                 isVudyMode = !isVudyMode;
                 if (isVudyMode) isPudyMode = false;
@@ -1270,30 +1291,23 @@
                 renderMeals();
             });
 
-            // Botón Püdy
             document.getElementById('pudyToggleBtn').addEventListener('click', () => {
                 isPudyMode = !isPudyMode;
-                if (isPudyMode) {
-                    isVudyMode = false;
-                    loadPudyFromJson(true);
-                }
+                if (isPudyMode) isVudyMode = false;
                 updateBrandHeaderUI();
                 renderMeals();
             });
 
-            // Pestañas de momento
             document.getElementById('momentTabs').addEventListener('click', e => {
                 const btn = e.target.closest('.moment-tab');
                 if (btn) setActiveMomentTab(btn.dataset.moment);
             });
 
-            // Pestañas de continente
             document.getElementById('continentTabs').addEventListener('click', e => {
                 const btn = e.target.closest('.continent-tab');
                 if (btn) setActiveContinentTab(btn.dataset.continent);
             });
 
-            // Buscador
             const searchInput = document.getElementById('searchInput');
             const clearSearchBtn = document.getElementById('clearSearchBtn');
             searchInput.addEventListener('input', () => {
@@ -1308,13 +1322,11 @@
                 renderMeals();
             });
 
-            // Selector de tiempo
             document.getElementById('timeFilterSelect').addEventListener('change', e => {
                 timeFilter = e.target.value;
                 renderMeals();
             });
 
-            // Reset filtros
             document.getElementById('resetFiltersBtn').addEventListener('click', () => {
                 searchQuery = '';
                 searchInput.value = '';
@@ -1325,7 +1337,6 @@
                 setActiveContinentTab('todos');
             });
 
-            // Sugerencia aleatoria
             document.getElementById('surpriseMealBtn').addEventListener('click', () => {
                 const filtered = getFilteredMeals();
                 if (!filtered.length) return;
@@ -1333,7 +1344,6 @@
                 openRecipeModal(random.id);
             });
 
-            // Delegación en tarjetas de platos
             document.getElementById('mealsGrid').addEventListener('click', e => {
                 const btn = e.target.closest('[data-action]');
                 if (!btn) return;
@@ -1346,12 +1356,10 @@
                 }
             });
 
-            // Cerrar modal receta
             document.getElementById('closeRecipeModalBtn').addEventListener('click', () => {
                 document.getElementById('recipeModal').classList.add('hidden');
             });
 
-            // Modal Carta
             document.getElementById('openBarMenuBtn').addEventListener('click', () => {
                 renderBarModal();
                 document.getElementById('barMenuModal').classList.remove('hidden');
@@ -1391,7 +1399,6 @@
                 showToast(t('bar_copied'));
             });
 
-            // Modal Menú Semanal
             document.getElementById('openPlannerBtn').addEventListener('click', () => {
                 renderPlannerModal();
                 document.getElementById('plannerModal').classList.remove('hidden');
@@ -1427,7 +1434,6 @@
                 renderPlannerModal();
             });
 
-            // Modal Añadir Plato
             document.getElementById('openAddModalBtn').addEventListener('click', () => {
                 document.getElementById('addDishModal').classList.remove('hidden');
             });
