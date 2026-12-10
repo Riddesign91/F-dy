@@ -52,7 +52,7 @@
         }
 
         .night-header-bg {
-            background-color: rgba(255, 255, 255, 0.96);
+            background-color: #ffffff;
         }
         html.dark .night-header-bg {
             background-color: var(--header-night);
@@ -78,7 +78,7 @@
 <body class="bg-[#fbf8f5] text-[#492318] dark:text-[#f5ebe0] min-h-screen flex flex-col pb-24 transition-colors">
 
     <!-- Cabecera Principal -->
-    <header class="sticky top-0 z-30 night-header-bg backdrop-blur-md border-b border-[#e4d6c8] dark:border-white/15 shadow-xs transition-colors">
+    <header class="sticky top-0 z-30 night-header-bg border-b border-[#e4d6c8] dark:border-white/15 shadow-xs transition-colors">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 space-y-3">
             <!-- Fila 1: Logo a la izquierda; arriba a la derecha [Noche] [ES/EN] [Vüdy] [Püdy] -->
             <div class="flex items-center justify-between gap-3">
@@ -205,23 +205,23 @@
         </div>
     </main>
 
-    <!-- Menú Inferior de 4 Opciones -->
-    <nav id="bottomNavBar" aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 z-30 night-header-bg backdrop-blur-md border-t border-[#e4d6c8] dark:border-white/15 shadow-lg transition-colors">
-        <div class="max-w-3xl mx-auto px-2 py-2 grid grid-cols-4 gap-1.5">
-            <button type="button" id="bottomCartaBtn" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-xs font-bold text-[#492318] dark:text-[#f5ebe0] hover:bg-[#f4ece4] dark:hover:bg-white/10 transition-colors cursor-pointer">
-                <i class="ph ph-book-open text-lg mb-0.5"></i>
+    <!-- Menú Inferior Sólido y Rectangular de 4 Opciones -->
+    <nav id="bottomNavBar" aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 z-30 night-header-bg border-t border-[#e4d6c8] dark:border-white/15 shadow-lg transition-colors">
+        <div class="w-full px-2 sm:px-6 py-2 grid grid-cols-4 gap-1.5">
+            <button type="button" id="bottomCartaBtn" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-bold text-[#492318] dark:text-[#f5ebe0] hover:bg-[#f4ece4] dark:hover:bg-white/10 transition-colors cursor-pointer">
+                <i class="ph ph-book-open text-xl mb-0.5"></i>
                 <span id="bottomCartaLabel">Carta</span>
             </button>
-            <button type="button" id="bottomPlannerBtn" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-xs font-bold text-[#492318] dark:text-[#f5ebe0] hover:bg-[#f4ece4] dark:hover:bg-white/10 transition-colors cursor-pointer">
-                <i class="ph ph-calendar-check text-lg mb-0.5"></i>
+            <button type="button" id="bottomPlannerBtn" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-bold text-[#492318] dark:text-[#f5ebe0] hover:bg-[#f4ece4] dark:hover:bg-white/10 transition-colors cursor-pointer">
+                <i class="ph ph-calendar-check text-xl mb-0.5"></i>
                 <span id="bottomPlannerLabel">Menú Semanal</span>
             </button>
-            <button type="button" id="bottomPudyBtn" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-xs font-bold text-[#0B3849] dark:text-[#f5ebe0] hover:bg-sky-50 dark:hover:bg-white/10 transition-colors cursor-pointer">
-                <i class="ph ph-globe-hemisphere-west text-lg mb-0.5"></i>
+            <button type="button" id="bottomPudyBtn" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-bold text-[#0B3849] dark:text-[#f5ebe0] hover:bg-sky-50 dark:hover:bg-white/10 transition-colors cursor-pointer">
+                <i class="ph ph-globe-hemisphere-west text-xl mb-0.5"></i>
                 <span>Püdy</span>
             </button>
-            <button type="button" id="bottomVudyBtn" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-xs font-bold text-[#1D3A1C] dark:text-[#f5ebe0] hover:bg-emerald-50 dark:hover:bg-white/10 transition-colors cursor-pointer">
-                <i class="ph ph-leaf text-lg mb-0.5"></i>
+            <button type="button" id="bottomVudyBtn" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-bold text-[#1D3A1C] dark:text-[#f5ebe0] hover:bg-emerald-50 dark:hover:bg-white/10 transition-colors cursor-pointer">
+                <i class="ph ph-leaf text-xl mb-0.5"></i>
                 <span>Vüdy</span>
             </button>
         </div>
@@ -1063,13 +1063,13 @@
             const vudyNavBtn = document.getElementById('bottomVudyBtn');
             if (pudyNavBtn) {
                 pudyNavBtn.className = isPudyMode
-                    ? 'bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-xs font-extrabold bg-[#0B3849] text-white transition-colors cursor-pointer'
-                    : 'bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-xs font-bold text-[#0B3849] dark:text-[#f5ebe0] hover:bg-sky-50 dark:hover:bg-white/10 transition-colors cursor-pointer';
+                    ? 'bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-extrabold bg-[#0B3849] text-white transition-colors cursor-pointer'
+                    : 'bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-bold text-[#0B3849] dark:text-[#f5ebe0] hover:bg-sky-50 dark:hover:bg-white/10 transition-colors cursor-pointer';
             }
             if (vudyNavBtn) {
                 vudyNavBtn.className = isVudyMode
-                    ? 'bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-xs font-extrabold bg-[#1D3A1C] text-white transition-colors cursor-pointer'
-                    : 'bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-xs font-bold text-[#1D3A1C] dark:text-[#f5ebe0] hover:bg-emerald-50 dark:hover:bg-white/10 transition-colors cursor-pointer';
+                    ? 'bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-extrabold bg-[#1D3A1C] text-white transition-colors cursor-pointer'
+                    : 'bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-bold text-[#1D3A1C] dark:text-[#f5ebe0] hover:bg-emerald-50 dark:hover:bg-white/10 transition-colors cursor-pointer';
             }
         }
 
@@ -1180,25 +1180,27 @@
                         : 'border-[#e4d6c8] dark:border-white/15';
 
                 const photoHtml = m.country
-                    ? buildPhotoImgHtml(m.country, m.isPlantBased, m.name, 'w-full h-40 object-cover rounded-2xl border border-[#e4d6c8] dark:border-white/15')
+                    ? buildPhotoImgHtml(m.country, m.isPlantBased, m.name, 'w-20 h-20 sm:w-24 sm:h-24 shrink-0 object-cover rounded-2xl border border-[#e4d6c8] dark:border-white/15')
                     : '';
 
                 return `
-                    <article class="bg-white dark:bg-white/10 rounded-3xl p-5 border ${cardBorderClass} shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4">
-                        <div class="space-y-3">
+                    <article class="bg-white dark:bg-white/10 rounded-3xl p-4 sm:p-5 border ${cardBorderClass} shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4">
+                        <div class="flex items-start gap-3.5">
                             ${photoHtml}
-                            <div class="flex flex-wrap items-center justify-between gap-1.5">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    ${topTag}
-                                    ${plantBadge}
+                            <div class="flex-1 min-w-0 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${topTag}
+                                        ${plantBadge}
+                                    </div>
+                                    <span class="text-xs font-semibold text-[#492318]/80 dark:text-white/75 flex items-center gap-1">
+                                        <i class="ph ph-clock"></i> ${m.time} min
+                                    </span>
                                 </div>
-                                <span class="text-xs font-semibold text-[#492318]/80 dark:text-white/75 flex items-center gap-1">
-                                    <i class="ph ph-clock"></i> ${m.time} min
-                                </span>
-                            </div>
 
-                            <h3 class="text-base sm:text-lg font-extrabold text-[#492318] dark:text-white leading-snug">${m.name}</h3>
-                            <p class="text-xs sm:text-sm text-[#492318]/85 dark:text-white/85 leading-relaxed">${m.desc}</p>
+                                <h3 class="text-base sm:text-lg font-extrabold text-[#492318] dark:text-white leading-snug">${m.name}</h3>
+                                <p class="text-xs sm:text-sm text-[#492318]/85 dark:text-white/85 leading-relaxed">${m.desc}</p>
+                            </div>
                         </div>
 
                         <div class="pt-3 border-t border-[#e4d6c8]/70 dark:border-white/10 flex items-center justify-between gap-2">
