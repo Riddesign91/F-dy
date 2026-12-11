@@ -106,7 +106,7 @@
                 </div>
             </div>
 
-            <!-- Fila 2: Botones de Carta y Menú Semanal sin emojis -->
+            <!-- Fila 2: Botones de Carta y Menú Semanal -->
             <div class="flex flex-wrap items-center justify-end gap-2 pt-1 border-t border-[#e4d6c8]/70 dark:border-white/10">
                 <button type="button" id="openBarMenuBtn" class="px-3.5 py-2 rounded-xl bg-[#f4ece4] hover:bg-[#e8dacb] dark:bg-white/10 dark:hover:bg-white/20 text-[#492318] dark:text-[#f5ebe0] border border-[#d6c2ae] dark:border-white/15 font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
                     Carta <span id="barCountBadge" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-full bg-[#492318] text-white font-bold">0</span>
@@ -123,7 +123,7 @@
 
         <!-- Panel de Búsqueda y Filtros -->
         <section id="filterPanelSection" class="bg-white dark:bg-white/10 rounded-3xl p-4 sm:p-6 shadow-xs border border-[#e4d6c8] dark:border-white/15 mb-6 space-y-4 transition-colors">
-            <!-- Fila 3: Todos, Desayunos, Comidas, Meriendas, Cenas, Picoteo y Postres -->
+            <!-- Fila 3: Momentos del día -->
             <div id="fudyMomentFiltersWrap">
                 <div class="flex flex-wrap gap-1.5" id="momentTabs">
                     <button type="button" data-moment="todos" class="moment-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#492318] text-white shadow-xs cursor-pointer">Todos</button>
@@ -152,26 +152,58 @@
                 </div>
             </div>
 
-            <!-- Fila 4: Buscador limpio sin sugerencias de ingredientes -->
-            <div class="relative w-full">
-                <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#492318]/70 dark:text-white/60 text-lg"></i>
-                <input type="text" id="searchInput" placeholder="Buscar plato o ingrediente..." class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-[#fbf8f5] dark:bg-white/10 border border-[#dccbc0] dark:border-white/15 text-sm text-[#492318] dark:text-white placeholder:text-[#492318]/55 dark:placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-[#492318]/30 focus:border-[#492318] transition-all">
-                <button type="button" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#492318]/70 hover:text-[#492318] dark:text-white/60 dark:hover:text-white p-1 cursor-pointer" title="Limpiar búsqueda">
-                    <i class="ph ph-x-circle text-lg"></i>
+            <!-- Fila 4: Buscador + Botón Modo Nevera -->
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <div class="relative flex-1">
+                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#492318]/70 dark:text-white/60 text-lg"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar plato o ingrediente..." class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-[#fbf8f5] dark:bg-white/10 border border-[#dccbc0] dark:border-white/15 text-sm text-[#492318] dark:text-white placeholder:text-[#492318]/55 dark:placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-[#492318]/30 focus:border-[#492318] transition-all">
+                    <button type="button" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#492318]/70 hover:text-[#492318] dark:text-white/60 dark:hover:text-white p-1 cursor-pointer" title="Limpiar búsqueda">
+                        <i class="ph ph-x-circle text-lg"></i>
+                    </button>
+                </div>
+                <button type="button" id="toggleFridgeBtn" class="px-4 py-2.5 rounded-2xl bg-[#f4ece4] hover:bg-[#e8dacb] dark:bg-white/10 dark:hover:bg-white/20 text-[#492318] dark:text-white border border-[#d6c2ae] dark:border-white/15 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0">
+                    <i class="ph ph-cooking-pot text-base"></i>
+                    <span id="fridgeBtnLabel">¿Qué tengo en la nevera?</span>
                 </button>
             </div>
 
-            <!-- Fila 5: Selector de tiempo debajo del buscador -->
-            <div class="flex items-center justify-between sm:justify-start gap-3">
-                <div class="relative w-full sm:w-64">
+            <!-- Panel desplegable: Modo Nevera (Idea 2) -->
+            <div id="fridgePanel" class="hidden p-4 rounded-2xl bg-[#fbf8f5] dark:bg-white/5 border border-[#e4d6c8] dark:border-white/15 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="fridgePanelTitle" class="text-xs font-bold uppercase tracking-wider text-[#492318] dark:text-white">Escribe ingredientes que tienes a mano (separados por comas)</span>
+                    <button type="button" id="clearFridgeBtn" class="text-xs font-bold text-[#492318]/75 dark:text-white/75 hover:underline cursor-pointer">Limpiar</button>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="fridgeInput" placeholder="Ej: patata, cebolla, huevo..." class="flex-1 px-3.5 py-2 rounded-xl bg-white dark:bg-white/10 border border-[#dccbc0] dark:border-white/15 text-sm text-[#492318] dark:text-white focus:outline-none">
+                    <select id="fridgeMatchMode" class="px-3 py-2 rounded-xl bg-white dark:bg-white/10 border border-[#dccbc0] dark:border-white/15 text-xs font-semibold text-[#492318] dark:text-white cursor-pointer">
+                        <option value="any">Coincide al menos 1</option>
+                        <option value="all">Coinciden todos</option>
+                    </select>
+                </div>
+                <div id="fridgeActiveChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Fila 5: Selector de tiempo + Filtros de alérgenos / exclusiones (Idea 7) -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+                <div class="relative w-full sm:w-56 shrink-0">
                     <i class="ph ph-clock absolute left-3.5 top-1/2 -translate-y-1/2 text-[#492318]/70 dark:text-white/60 text-base pointer-events-none"></i>
-                    <select id="timeFilterSelect" aria-label="Tiempo de preparación" class="w-full appearance-none pl-9 pr-9 py-2.5 rounded-2xl bg-[#fbf8f5] dark:bg-white/10 border border-[#dccbc0] dark:border-white/15 text-xs sm:text-sm font-medium text-[#492318] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#492318]/30 cursor-pointer">
+                    <select id="timeFilterSelect" aria-label="Tiempo de preparación" class="w-full appearance-none pl-9 pr-9 py-2 rounded-2xl bg-[#fbf8f5] dark:bg-white/10 border border-[#dccbc0] dark:border-white/15 text-xs sm:text-sm font-medium text-[#492318] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#492318]/30 cursor-pointer">
                         <option value="todos">Cualquier tiempo</option>
                         <option value="rapido">Rápido (≤ 20 min)</option>
                         <option value="medio">Medio (25 - 40 min)</option>
                         <option value="elaborado">Elaborado (+45 min)</option>
                     </select>
                     <i class="ph ph-caret-down absolute right-3.5 top-1/2 -translate-y-1/2 text-[#492318]/70 dark:text-white/60 text-xs pointer-events-none"></i>
+                </div>
+
+                <!-- Semáforo / Exclusión de Alérgenos -->
+                <div class="flex flex-wrap items-center gap-1.5" id="allergenFilterBar">
+                    <span id="allergenFilterLabel" class="text-xs font-bold text-[#492318]/75 dark:text-white/75 mr-1">Sin:</span>
+                    <button type="button" data-exclude-allergen="gluten" class="allergen-chip px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#fbf8f5] dark:bg-white/10 text-[#492318] dark:text-white border border-[#dccbc0] dark:border-white/15 transition-colors cursor-pointer">Sin gluten</button>
+                    <button type="button" data-exclude-allergen="dairy" class="allergen-chip px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#fbf8f5] dark:bg-white/10 text-[#492318] dark:text-white border border-[#dccbc0] dark:border-white/15 transition-colors cursor-pointer">Sin lácteos</button>
+                    <button type="button" data-exclude-allergen="egg" class="allergen-chip px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#fbf8f5] dark:bg-white/10 text-[#492318] dark:text-white border border-[#dccbc0] dark:border-white/15 transition-colors cursor-pointer">Sin huevo</button>
+                    <button type="button" data-exclude-allergen="nuts" class="allergen-chip px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#fbf8f5] dark:bg-white/10 text-[#492318] dark:text-white border border-[#dccbc0] dark:border-white/15 transition-colors cursor-pointer">Sin frutos secos</button>
+                    <button type="button" data-exclude-allergen="soy" class="allergen-chip px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#fbf8f5] dark:bg-white/10 text-[#492318] dark:text-white border border-[#dccbc0] dark:border-white/15 transition-colors cursor-pointer">Sin soja</button>
                 </div>
             </div>
         </section>
@@ -230,7 +262,7 @@
     <!-- Notificación Toast -->
     <div id="toastBanner" class="fixed bottom-20 right-5 z-50 hidden max-w-sm bg-[#2d1a10] text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 text-sm font-medium"></div>
 
-    <!-- Modal: Receta Paso a Paso -->
+    <!-- Modal: Receta Paso a Paso + Escalador de Raciones (Idea 3) + Modo Cocina (Idea 4) -->
     <div id="recipeModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white dark:bg-[var(--brand-dark)] w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl border border-[#e4d6c8] dark:border-white/15 flex flex-col overflow-hidden">
             <div class="px-6 py-4 border-b border-[#e4d6c8] dark:border-white/15 flex items-start justify-between gap-4">
@@ -238,16 +270,31 @@
                     <div id="recipeModalBadges" class="flex flex-wrap items-center gap-1.5 mb-1.5"></div>
                     <h3 id="recipeModalTitle" class="text-xl font-extrabold text-[#492318] dark:text-white">Título del Plato</h3>
                 </div>
-                <button type="button" id="closeRecipeModalBtn" class="p-2 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white hover:opacity-80 cursor-pointer">
-                    <i class="ph ph-x text-lg"></i>
-                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="openCookModeBtn" class="px-3 py-2 rounded-xl bg-[#492318] hover:bg-[#36180f] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="ph ph-play-circle text-base"></i>
+                        <span id="cookModeBtnLabel">Modo cocina</span>
+                    </button>
+                    <button type="button" id="closeRecipeModalBtn" class="p-2 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white hover:opacity-80 cursor-pointer">
+                        <i class="ph ph-x text-lg"></i>
+                    </button>
+                </div>
             </div>
             <div class="p-6 overflow-y-auto space-y-5">
                 <img id="recipeModalPhoto" src="" alt="" class="hidden w-full h-56 sm:h-64 object-cover rounded-2xl border border-[#e4d6c8] dark:border-white/15">
                 <p id="recipeModalDesc" class="text-sm text-[#492318]/85 dark:text-white/85 leading-relaxed"></p>
 
-                <div class="bg-[#fbf8f5] dark:bg-white/10 rounded-2xl p-4 border border-[#e4d6c8] dark:border-white/15">
-                    <h4 id="recipeIngredientsHeading" class="text-xs font-bold uppercase tracking-wider text-[#492318] dark:text-amber-200 mb-2.5">Ingredientes</h4>
+                <!-- Escalador de raciones (Idea 3) -->
+                <div class="bg-[#fbf8f5] dark:bg-white/10 rounded-2xl p-4 border border-[#e4d6c8] dark:border-white/15 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 id="recipeIngredientsHeading" class="text-xs font-bold uppercase tracking-wider text-[#492318] dark:text-amber-200">Ingredientes</h4>
+                        <div class="flex items-center gap-1.5 bg-white dark:bg-white/10 px-2.5 py-1 rounded-xl border border-[#dccbc0] dark:border-white/15">
+                            <span id="servingsLabel" class="text-xs font-semibold text-[#492318]/80 dark:text-white/80 mr-1">Raciones:</span>
+                            <button type="button" id="decreaseServingsBtn" class="w-6 h-6 rounded-lg bg-[#efe6dd] dark:bg-white/15 text-[#492318] dark:text-white font-bold text-sm cursor-pointer">-</button>
+                            <span id="currentServingsDisplay" class="px-2 text-xs font-extrabold text-[#492318] dark:text-white">4</span>
+                            <button type="button" id="increaseServingsBtn" class="w-6 h-6 rounded-lg bg-[#efe6dd] dark:bg-white/15 text-[#492318] dark:text-white font-bold text-sm cursor-pointer">+</button>
+                        </div>
+                    </div>
                     <ul id="recipeModalIngredients" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm text-[#492318] dark:text-white/90"></ul>
                 </div>
 
@@ -256,6 +303,41 @@
                     <ol id="recipeModalSteps" class="space-y-3 text-sm text-[#492318] dark:text-white/90"></ol>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal: Modo Cocina Paso a Paso con Temporizadores (Idea 4) -->
+    <div id="cookModeModal" class="fixed inset-0 z-50 hidden bg-[#fbf8f5] dark:bg-[var(--surface-night)] flex flex-col">
+        <div class="px-5 py-4 border-b border-[#e4d6c8] dark:border-white/15 flex items-center justify-between gap-3">
+            <div>
+                <span id="cookModeStepCounter" class="text-xs font-extrabold uppercase tracking-wider text-[#492318]/70 dark:text-white/70">Paso 1 de 4</span>
+                <h3 id="cookModeDishTitle" class="text-base sm:text-lg font-extrabold text-[#492318] dark:text-white line-clamp-1">Plato</h3>
+            </div>
+            <button type="button" id="closeCookModeBtn" class="px-3.5 py-2 rounded-xl bg-[#f4ece4] dark:bg-white/15 text-[#492318] dark:text-white text-xs font-bold cursor-pointer">
+                Salir
+            </button>
+        </div>
+        <div class="flex-1 max-w-3xl w-full mx-auto px-6 py-8 flex flex-col items-center justify-center text-center space-y-6 overflow-y-auto">
+            <div id="cookModeStepBadge" class="w-12 h-12 rounded-full bg-[#492318] text-white text-lg font-extrabold flex items-center justify-center shadow-md">1</div>
+            <p id="cookModeStepText" class="text-xl sm:text-3xl font-bold text-[#492318] dark:text-white leading-relaxed"></p>
+
+            <!-- Temporizador integrado para pasos con minutos -->
+            <div id="cookTimerBox" class="hidden w-full max-w-xs p-4 rounded-3xl bg-white dark:bg-white/10 border border-[#e4d6c8] dark:border-white/15 shadow-xs space-y-3">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#492318]/70 dark:text-white/70">Temporizador del paso</div>
+                <div id="cookTimerDisplay" class="text-3xl font-extrabold tabular-nums text-[#492318] dark:text-white">05:00</div>
+                <div class="flex items-center justify-center gap-2">
+                    <button type="button" id="cookTimerStartPauseBtn" class="px-4 py-2 rounded-xl bg-[#492318] text-white text-xs font-bold cursor-pointer">Iniciar</button>
+                    <button type="button" id="cookTimerResetBtn" class="px-3 py-2 rounded-xl bg-[#f4ece4] dark:bg-white/15 text-[#492318] dark:text-white text-xs font-bold cursor-pointer">Reiniciar</button>
+                </div>
+            </div>
+        </div>
+        <div class="px-6 py-4 border-t border-[#e4d6c8] dark:border-white/15 flex items-center justify-between gap-3 max-w-3xl w-full mx-auto">
+            <button type="button" id="cookPrevStepBtn" class="px-5 py-3 rounded-2xl bg-[#f4ece4] dark:bg-white/15 text-[#492318] dark:text-white text-sm font-bold disabled:opacity-40 cursor-pointer">
+                ← Anterior
+            </button>
+            <button type="button" id="cookNextStepBtn" class="px-5 py-3 rounded-2xl bg-[#492318] text-white text-sm font-bold cursor-pointer">
+                Siguiente →
+            </button>
         </div>
     </div>
 
@@ -310,30 +392,40 @@
         </div>
     </div>
 
-    <!-- Modal: Carta (máximo 10 platos por sección) -->
+    <!-- Modal: Carta (máximo 10 platos por sección + Historial de Cartas y Exportación PNG - Idea 6) -->
     <div id="barMenuModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white dark:bg-[var(--brand-dark)] w-full max-w-3xl max-h-[90vh] rounded-3xl shadow-2xl border border-[#e4d6c8] dark:border-white/15 flex flex-col overflow-hidden">
-            <div class="px-6 py-4 border-b border-[#e4d6c8] dark:border-white/15 flex items-center justify-between">
+            <div class="px-6 py-4 border-b border-[#e4d6c8] dark:border-white/15 flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h3 id="barModalTitle" class="text-lg font-extrabold text-[#492318] dark:text-white">Carta</h3>
                     <p id="barModalSubtitle" class="text-xs text-[#492318]/75 dark:text-white/75">Máximo 10 platos por categoría</p>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" id="copyBarBtn" class="px-3 py-1.5 rounded-xl bg-[#efe6dd] dark:bg-white/10 text-[#492318] dark:text-white text-xs font-bold cursor-pointer">Copiar carta</button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="saveBarPresetBtn" class="px-3 py-1.5 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white text-xs font-bold cursor-pointer">Guardar carta</button>
+                    <button type="button" id="downloadBarImgBtn" class="px-3 py-1.5 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white text-xs font-bold cursor-pointer">Descargar imagen</button>
+                    <button type="button" id="copyBarBtn" class="px-3 py-1.5 rounded-xl bg-[#492318] text-white text-xs font-bold cursor-pointer">Copiar carta</button>
                     <button type="button" id="closeBarModalBtn" class="p-2 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white cursor-pointer">
                         <i class="ph ph-x text-lg"></i>
                     </button>
                 </div>
             </div>
+            <!-- Cartas guardadas (presets) -->
+            <div id="barPresetsBar" class="px-6 py-3 bg-[#fbf8f5] dark:bg-white/5 border-b border-[#e4d6c8] dark:border-white/10 flex flex-wrap items-center gap-2"></div>
             <div id="barModalContent" class="p-6 overflow-y-auto space-y-5"></div>
         </div>
     </div>
 
-    <!-- Modal: Menú Semanal -->
+    <!-- Modal: Menú Semanal + Lista de la Compra Automática (Idea 1) -->
     <div id="plannerModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white dark:bg-[var(--brand-dark)] w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl border border-[#e4d6c8] dark:border-white/15 flex flex-col overflow-hidden">
             <div class="px-6 py-4 border-b border-[#e4d6c8] dark:border-white/15 flex flex-wrap items-center justify-between gap-2">
-                <h3 id="plannerModalTitle" class="text-lg font-extrabold text-[#492318] dark:text-white">Menú Semanal</h3>
+                <div class="flex items-center gap-2">
+                    <h3 id="plannerModalTitle" class="text-lg font-extrabold text-[#492318] dark:text-white">Menú Semanal</h3>
+                    <div class="flex rounded-xl bg-[#f4ece4] dark:bg-white/10 p-1">
+                        <button type="button" id="tabWeekGridBtn" class="px-3 py-1 rounded-lg bg-[#492318] text-white text-xs font-bold cursor-pointer">Planificador</button>
+                        <button type="button" id="tabShoppingListBtn" class="px-3 py-1 rounded-lg text-[#492318] dark:text-white text-xs font-bold cursor-pointer">Lista de compra</button>
+                    </div>
+                </div>
                 <div class="flex items-center gap-2">
                     <button type="button" id="autoFillWeekBtn" class="px-3 py-1.5 rounded-xl bg-[#492318] hover:bg-[#36180f] text-white text-xs font-bold cursor-pointer">Completar semana</button>
                     <button type="button" id="clearWeekBtn" class="px-3 py-1.5 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white text-xs font-bold cursor-pointer">Vaciar</button>
@@ -343,15 +435,18 @@
                 </div>
             </div>
             <div id="plannerGrid" class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div id="shoppingListPanel" class="hidden p-6 overflow-y-auto space-y-4"></div>
         </div>
     </div>
 
     <script>
-        const FUDY_STORAGE_KEY = 'fudy_meals_list_v19';
-        const PUDY_STORAGE_KEY = 'pudy_meals_list_v20';
-        const BAR_MENU_KEY = 'fudy_bar_menu_v19';
-        const PLANNER_KEY = 'fudy_weekly_planner_v19';
-        const LANG_KEY = 'fudy_lang_v19';
+        const FUDY_STORAGE_KEY = 'fudy_meals_list_v21';
+        const PUDY_STORAGE_KEY = 'pudy_meals_list_v21';
+        const BAR_MENU_KEY = 'fudy_bar_menu_v21';
+        const BAR_PRESETS_KEY = 'fudy_bar_presets_v21';
+        const PLANNER_KEY = 'fudy_weekly_planner_v21';
+        const SHOPPING_CHECKED_KEY = 'fudy_shopping_checked_v21';
+        const LANG_KEY = 'fudy_lang_v21';
         const THEME_KEY = 'fudy_theme_mode_v1';
 
         const BAR_SECTIONS = ['desayuno', 'comida', 'merienda', 'cena', 'picoteo', 'postre'];
@@ -366,6 +461,7 @@
                 bar_btn: 'Carta',
                 planner_btn: 'Menú Semanal',
                 search_placeholder: 'Buscar plato o ingrediente...',
+                fridge_btn: '¿Qué tengo en la nevera?',
                 time_all: 'Cualquier tiempo',
                 time_fast: 'Rápido (≤ 20 min)',
                 time_medium: 'Medio (25 - 40 min)',
@@ -399,6 +495,15 @@
                 planner_title: 'Menú Semanal',
                 autofill_week: 'Completar semana',
                 clear_week: 'Vaciar',
+                allergens: {
+                    gluten: 'Gluten',
+                    dairy: 'Lácteos',
+                    egg: 'Huevo',
+                    nuts: 'Frutos secos',
+                    soy: 'Soja',
+                    fish: 'Pescado',
+                    sesame: 'Sésamo'
+                },
                 moments: {
                     todos: 'Todos',
                     desayuno: 'Desayunos',
@@ -439,6 +544,7 @@
                 bar_btn: 'Menu Card',
                 planner_btn: 'Weekly Plan',
                 search_placeholder: 'Search dish or ingredient...',
+                fridge_btn: "What's in my fridge?",
                 time_all: 'Any prep time',
                 time_fast: 'Quick (≤ 20 min)',
                 time_medium: 'Medium (25 - 40 min)',
@@ -472,6 +578,15 @@
                 planner_title: 'Weekly Meal Plan',
                 autofill_week: 'Auto-fill week',
                 clear_week: 'Clear all',
+                allergens: {
+                    gluten: 'Gluten',
+                    dairy: 'Dairy',
+                    egg: 'Egg',
+                    nuts: 'Nuts',
+                    soy: 'Soy',
+                    fish: 'Fish',
+                    sesame: 'Sesame'
+                },
                 moments: {
                     todos: 'All',
                     desayuno: 'Breakfast',
@@ -507,226 +622,11 @@
             }
         };
 
-        const DEFAULT_FUDY_MEALS = [
-            {
-                id: 'f1',
-                name: 'Tostada de aguacate, tomate rallado y huevo poché',
-                name_en: 'Avocado, grated tomato and poached egg toast',
-                moment: 'desayuno',
-                time: 12,
-                isVegan: false,
-                desc: 'Pan de masa madre crujiente con tomate natural, aguacate cremoso y huevo poché.',
-                desc_en: 'Crispy sourdough bread topped with fresh grated tomato, creamy avocado and poached egg.',
-                ingredients: ['2 rebanadas de pan de masa madre', '1 aguacate maduro', '1 tomate pera', '2 huevos', 'Aceite de oliva virgen extra', 'Sal en escamas'],
-                ingredients_en: ['2 slices sourdough bread', '1 ripe avocado', '1 plum tomato', '2 eggs', 'Extra virgin olive oil', 'Flaky sea salt'],
-                steps: ['Tuesta el pan hasta que quede dorado y crujiente.', 'Ralla el tomate y alíñalo con aceite de oliva y una pizca de sal.', 'Cuece los huevos en agua caliente con un chorrito de vinagre durante 3 minutos.', 'Unta el tomate y el aguacate laminado sobre el pan y corona con el huevo poché.'],
-                steps_en: ['Toast the sourdough slices until golden and crisp.', 'Grate the tomato and season with olive oil and a pinch of salt.', 'Poach the eggs in simmering water with a splash of vinegar for 3 minutes.', 'Spread tomato and sliced avocado over toast and top with poached egg.'],
-                vudyAlt: {
-                    name: 'Tostada de aguacate, tomate rallado y tofu revuelto con cúrcuma',
-                    name_en: 'Avocado, grated tomato and turmeric scrambled tofu toast',
-                    desc: 'Pan de masa madre crujiente con tomate natural, aguacate y revuelto cremoso de tofu especiado.',
-                    desc_en: 'Crispy sourdough bread with fresh tomato, avocado and creamy spiced tofu scramble.',
-                    ingredients: ['2 rebanadas de pan de masa madre', '1 aguacate maduro', '1 tomate pera', '150 g de tofu firme', '1/2 cdta de cúrcuma', 'Sal kala namak y AOVE'],
-                    ingredients_en: ['2 slices sourdough bread', '1 ripe avocado', '1 plum tomato', '150 g firm tofu', '1/2 tsp turmeric', 'Kala namak salt & EVOO'],
-                    steps: ['Tuesta las rebanadas de pan.', 'Desmenuza el tofu en una sartén con aceite, cúrcuma y sal kala namak durante 4 minutos.', 'Unta el tomate rallado sobre el pan, añade el aguacate laminado y sirve el revuelto encima.'],
-                    steps_en: ['Toast the bread slices.', 'Crumble tofu in a skillet with olive oil, turmeric and kala namak salt for 4 minutes.', 'Spread grated tomato on toast, layer sliced avocado and top with tofu scramble.']
-                }
-            },
-            {
-                id: 'f2',
-                name: 'Porridge templado de avena, manzana asada y canela',
-                name_en: 'Warm oat porridge with roasted apple and cinnamon',
-                moment: 'desayuno',
-                time: 15,
-                isVegan: true,
-                desc: 'Gachas cremosas de copos de avena con dados de manzana caramelizada y toque de canela.',
-                desc_en: 'Creamy rolled oat porridge topped with caramelized apple cubes and cinnamon.',
-                ingredients: ['60 g de copos de avena', '250 ml de bebida vegetal o leche', '1 manzana reineta', '1 cdta de canela', '1 puñado de nueces'],
-                ingredients_en: ['60 g rolled oats', '250 ml plant milk or dairy milk', '1 apple', '1 tsp cinnamon', '1 handful walnuts'],
-                steps: ['Cuece los copos de avena con la bebida elegida a fuego suave durante 8 minutos removiendo.', 'Saltea la manzana cortada en dados con canela en una sartén durante 5 minutos.', 'Sirve la avena en un bol y corona con la manzana templada y las nueces troceadas.'],
-                steps_en: ['Simmer oats with milk over low heat for 8 minutes while stirring.', 'Sauté diced apple with cinnamon in a skillet for 5 minutes.', 'Serve porridge in a bowl topped with warm apples and chopped walnuts.']
-            },
-            {
-                id: 'f3',
-                name: 'Lentejas estofadas de la abuela con verduras y chorizo',
-                name_en: 'Traditional stewed lentils with vegetables and chorizo',
-                moment: 'comida',
-                time: 45,
-                isVegan: false,
-                desc: 'Guiso casero de lenteja pardina con zanahoria, patata, sofrito de pimentón y chorizo.',
-                desc_en: 'Homestyle brown lentil stew simmered with carrot, potato, paprika sofrito and chorizo.',
-                ingredients: ['300 g de lenteja pardina', '2 zanahorias', '1 patata mediana', '1 cebolla', '2 dientes de ajo', '100 g de chorizo dulce', '1 cdta de pimentón de la Vera'],
-                ingredients_en: ['300 g brown lentils', '2 carrots', '1 medium potato', '1 onion', '2 garlic cloves', '100 g Spanish chorizo', '1 tsp smoked paprika'],
-                steps: ['Sofríe la cebolla y el ajo picados en una cazuela con aceite de oliva.', 'Añade la zanahoria en rodajas, la patata chascada y el chorizo.', 'Incorpora el pimentón, remueve rápido y cubre con las lentejas y agua fría.', 'Cuece a fuego medio-bajo durante 35 minutos hasta que estén tiernas.'],
-                steps_en: ['Sauté chopped onion and garlic in a pot with olive oil.', 'Add sliced carrots, diced potato and chorizo.', 'Stir in smoked paprika, add lentils and cover with cold water.', 'Simmer over medium-low heat for 35 minutes until tender.'],
-                vudyAlt: {
-                    name: 'Lentejas estofadas con verduras asadas y pimentón ahumado',
-                    name_en: 'Smoky vegetable and lentil stew',
-                    desc: 'Guiso tradicional de lenteja pardina con calabaza, zanahoria, patata y aroma de pimentón de la Vera.',
-                    desc_en: 'Traditional brown lentil stew with pumpkin, carrot, potato and smoked paprika.',
-                    ingredients: ['300 g de lenteja pardina', '2 zanahorias', '150 g de calabaza', '1 patata', '1 cebolla', '1 cdta de pimentón de la Vera', '1 hoja de laurel'],
-                    ingredients_en: ['300 g brown lentils', '2 carrots', '150 g pumpkin', '1 potato', '1 onion', '1 tsp smoked paprika', '1 bay leaf'],
-                    steps: ['Prepara un sofrito con cebolla, ajo y pimentón de la Vera.', 'Incorpora zanahoria, calabaza y patata en dados junto con las lentejas.', 'Cubre con caldo de verduras y cocina 35 minutos a fuego suave con laurel.'],
-                    steps_en: ['Make a sofrito with onion, garlic and smoked paprika.', 'Add diced carrot, pumpkin, potato and lentils.', 'Cover with vegetable broth and simmer for 35 minutes with bay leaf.']
-                }
-            },
-            {
-                id: 'f4',
-                name: 'Pollo al limón y romero con patatas panadera',
-                name_en: 'Lemon rosemary chicken with baker-style potatoes',
-                moment: 'comida',
-                time: 40,
-                isVegan: false,
-                desc: 'Contramuslos jugosos dorados al horno con zumo de limón, ajo, romero y patatas tiernas.',
-                desc_en: 'Juicy roasted chicken thighs with lemon juice, garlic, rosemary and tender sliced potatoes.',
-                ingredients: ['4 contramuslos de pollo', '3 patatas medianas', '1 cebolla', '1 limón', '2 ramas de romero fresco', '3 dientes de ajo', 'AOVE y pimienta negra'],
-                ingredients_en: ['4 chicken thighs', '3 medium potatoes', '1 onion', '1 lemon', '2 sprigs fresh rosemary', '3 garlic cloves', 'EVOO & black pepper'],
-                steps: ['Corta las patatas y la cebolla en rodajas finas y colócalas en una fuente de horno.', 'Coloca encima el pollo salpimentado con los ajos machacados y el romero.', 'Riega con el zumo de limón y aceite de oliva y hornea a 200 °C durante 35 minutos.'],
-                steps_en: ['Slice potatoes and onion thinly and layer in a baking dish.', 'Place seasoned chicken thighs on top with crushed garlic and rosemary.', 'Drizzle with lemon juice and olive oil and roast at 200°C for 35 minutes.'],
-                vudyAlt: {
-                    name: 'Coliflor asada al limón y romero con patatas panadera',
-                    name_en: 'Lemon rosemary roasted cauliflower with baker-style potatoes',
-                    desc: 'Floretes de coliflor dorados al horno con aliño cítrico de romero sobre cama de patatas.',
-                    desc_en: 'Golden roasted cauliflower florets with citrus rosemary glaze over sliced potatoes.',
-                    ingredients: ['1 coliflor mediana', '3 patatas', '1 cebolla', '1 limón', 'Romero fresco', 'AOVE y ajo en polvo'],
-                    ingredients_en: ['1 medium cauliflower', '3 potatoes', '1 onion', '1 lemon', 'Fresh rosemary', 'EVOO & garlic powder'],
-                    steps: ['Dispón las patatas y cebolla laminadas en la bandeja del horno.', 'Añade los floretes de coliflor pincelados con limón, ajo, romero y aceite.', 'Hornea 30 minutos a 200 °C hasta que los bordes queden tostados.'],
-                    steps_en: ['Layer sliced potatoes and onion on a baking tray.', 'Top with cauliflower florets brushed with lemon, garlic, rosemary and olive oil.', 'Roast for 30 minutes at 200°C until edges are golden.']
-                }
-            },
-            {
-                id: 'f5',
-                name: 'Yogur griego con miel, frutos rojos y semillas',
-                name_en: 'Greek yogurt with honey, berries and seeds',
-                moment: 'merienda',
-                time: 5,
-                isVegan: false,
-                desc: 'Bol fresco y ligero de yogur cremoso con arándanos, frambuesas y mix crujiente de semillas.',
-                desc_en: 'Fresh and light creamy yogurt bowl with blueberries, raspberries and crunchy seeds.',
-                ingredients: ['200 g de yogur griego natural', '80 g de frutos rojos variados', '1 cdta de miel', '1 cda de semillas de calabaza y chía'],
-                ingredients_en: ['200 g plain Greek yogurt', '80 g mixed berries', '1 tsp honey', '1 tbsp pumpkin and chia seeds'],
-                steps: ['Sirve el yogur bien frío en un cuenco.', 'Lava los frutos rojos y repártelos por encima.', 'Termina con un hilo de miel y las semillas.'],
-                steps_en: ['Spoon chilled yogurt into a bowl.', 'Wash berries and arrange on top.', 'Finish with a drizzle of honey and mixed seeds.'],
-                vudyAlt: {
-                    name: 'Yogur de coco con sirope de arce, frutos rojos y semillas',
-                    name_en: 'Coconut yogurt with maple syrup, berries and seeds',
-                    desc: 'Bol vegetal cremoso de yogur de coco con frutos rojos frescos y semillas tostadas.',
-                    desc_en: 'Creamy plant-based coconut yogurt bowl with fresh berries and toasted seeds.',
-                    ingredients: ['200 g de yogur vegetal de coco', '80 g de frutos rojos', '1 cdta de sirope de arce', 'Semillas de chía y calabaza'],
-                    ingredients_en: ['200 g coconut yogurt', '80 g mixed berries', '1 tsp maple syrup', 'Chia & pumpkin seeds'],
-                    steps: ['Coloca el yogur vegetal frío en un bol.', 'Añade los frutos rojos frescos y las semillas.', 'Endulza ligeramente con sirope de arce.'],
-                    steps_en: ['Place chilled coconut yogurt in a bowl.', 'Top with fresh berries and seeds.', 'Lightly drizzle with maple syrup.']
-                }
-            },
-            {
-                id: 'f6',
-                name: 'Tortilla española jugosa con cebolla caramelizada',
-                name_en: 'Juicy Spanish potato omelette with caramelized onion',
-                moment: 'cena',
-                time: 30,
-                isVegan: false,
-                desc: 'Clásica tortilla de patatas pochadas a fuego lento con cebolla dulce y interior jugoso.',
-                desc_en: 'Classic slow-cooked potato omelette with sweet onion and a tender, juicy center.',
-                ingredients: ['4 patatas medianas', '1 cebolla grande', '5 huevos camperos', 'Aceite de oliva virgen extra', 'Sal'],
-                ingredients_en: ['4 medium potatoes', '1 large onion', '5 free-range eggs', 'Extra virgin olive oil', 'Salt'],
-                steps: ['Pela y lamina las patatas finas junto con la cebolla en juliana.', 'Confita en abundante aceite de oliva a fuego medio-suave durante 20 minutos.', 'Escurre bien, mezcla con los huevos batidos con sal y deja reposar 5 minutos.', 'Cuaja en sartén caliente 2 minutos por cada lado.'],
-                steps_en: ['Peel and thinly slice potatoes along with julienned onion.', 'Confit gently in olive oil over medium-low heat for 20 minutes.', 'Drain well, fold into beaten salted eggs and rest for 5 minutes.', 'Cook in a hot skillet for 2 minutes per side.'],
-                vudyAlt: {
-                    name: 'Tortilla jugosa de patata y cebolla con harina de garbanzo',
-                    name_en: 'Plant-based Spanish potato omelette with chickpea flour',
-                    desc: 'Versión 100% vegetal de la tortilla de patatas clásica con textura tierna y dorada.',
-                    desc_en: '100% plant-based version of classic Spanish omelette with tender golden texture.',
-                    ingredients: ['4 patatas medianas', '1 cebolla grande', '120 g de harina de garbanzo', '240 ml de agua', 'Sal kala namak y AOVE'],
-                    ingredients_en: ['4 medium potatoes', '1 large onion', '120 g chickpea flour', '240 ml water', 'Kala namak salt & EVOO'],
-                    steps: ['Pocha las patatas y la cebolla en aceite de oliva hasta que estén blandas.', 'Bate la harina de garbanzo con el agua y una pizca de sal kala namak.', 'Mezcla con la patata escurrida y cuaja en sartén antiadherente 4 minutos por cada cara.'],
-                    steps_en: ['Cook sliced potatoes and onion in olive oil until tender.', 'Whisk chickpea flour with water and kala namak salt.', 'Combine with drained potatoes and cook in a non-stick pan 4 minutes per side.']
-                }
-            },
-            {
-                id: 'f7',
-                name: 'Crema suave de calabacín y puerro con picatostes',
-                name_en: 'Velvety zucchini and leek soup with croutons',
-                moment: 'cena',
-                time: 25,
-                isVegan: true,
-                desc: 'Crema reconfortante y ligera de verduras frescas con un toque de nuez moscada y pan tostado.',
-                desc_en: 'Comforting light green vegetable velouté with nutmeg and crunchy croutons.',
-                ingredients: ['3 calabacines medianos', '2 puerros', '1 patata pequeña', '600 ml de caldo de verduras', 'Pan tostado en dados', 'AOVE y pimienta'],
-                ingredients_en: ['3 medium zucchinis', '2 leeks', '1 small potato', '600 ml vegetable broth', 'Diced toasted bread', 'EVOO & pepper'],
-                steps: ['Rehoga la parte blanca del puerro picada en una olla con aceite de oliva.', 'Añade el calabacín y la patata troceados y cubre con el caldo.', 'Cuece 18 minutos, tritura hasta lograr textura fina y sirve con picatostes.'],
-                steps_en: ['Sauté sliced white leek parts in a pot with olive oil.', 'Add chopped zucchini and potato and cover with broth.', 'Simmer for 18 minutes, blend until velvety smooth and top with croutons.']
-            },
-            {
-                id: 'f8',
-                name: 'Hummus casero de garbanzos con crudités y pan de pita',
-                name_en: 'Homemade chickpea hummus with crudités and pita bread',
-                moment: 'picoteo',
-                time: 10,
-                isVegan: true,
-                desc: 'Crema untuosa de garbanzos con tahini, limón y pimentón dulce acompañada de bastones crujientes.',
-                desc_en: 'Smooth chickpea dip with tahini, lemon and sweet paprika served with crisp vegetable sticks.',
-                ingredients: ['400 g de garbanzos cocidos', '2 cdas de tahini', 'Zumo de 1/2 limón', '1/2 diente de ajo', 'Pimentón dulce y AOVE', 'Zanahoria, pepino y pan de pita'],
-                ingredients_en: ['400 g cooked chickpeas', '2 tbsp tahini', 'Juice of 1/2 lemon', '1/2 garlic clove', 'Sweet paprika & EVOO', 'Carrot, cucumber & pita bread'],
-                steps: ['Tritura los garbanzos lavados con tahini, limón, ajo, sal y un chorrito de agua fría.', 'Emplata haciendo un surco, añade aceite de oliva y pimentón dulce.', 'Acompaña con bastones de zanahoria, pepino y triángulos de pita templados.'],
-                steps_en: ['Blend rinsed chickpeas with tahini, lemon juice, garlic, salt and cold water.', 'Plate with a swirl, drizzle with olive oil and dust with paprika.', 'Serve with carrot and cucumber sticks plus warm pita triangles.']
-            },
-            {
-                id: 'f9',
-                name: 'Gildas clásicas de anchoa, aceituna y piparra',
-                name_en: 'Classic Basque Gilda skewers with anchovy, olive and guindilla pepper',
-                moment: 'picoteo',
-                time: 8,
-                isVegan: false,
-                desc: 'Banderilla tradicional del norte con equilibrio perfecto entre salado, ácido y un punto picante.',
-                desc_en: 'Traditional Basque pintxo balancing savory anchovy, briny olive and tangy pickled pepper.',
-                ingredients: ['12 aceitunas manzanilla sin hueso', '12 filetes de anchoa en aceite', '12 piparras en vinagre', 'Aceite de oliva virgen extra'],
-                ingredients_en: ['12 pitted green olives', '12 anchovy fillets in oil', '12 pickled guindilla peppers', 'Extra virgin olive oil'],
-                steps: ['Ensarta en cada palillo una aceituna, dos trozos de piparra y un filete de anchoa doblado.', 'Coloca las banderillas en una fuente y riega con un hilo de buen aceite de oliva.'],
-                steps_en: ['Thread an olive, two pieces of pickled pepper and a folded anchovy fillet onto each skewer.', 'Arrange on a platter and drizzle with extra virgin olive oil.'],
-                vudyAlt: {
-                    name: 'Gildas vegetales de tomate seco, aceituna y piparra',
-                    name_en: 'Plant-based Gildas with sun-dried tomato, olive and guindilla pepper',
-                    desc: 'Banderilla aperitiva con tomate seco hidratado en aceite, aceituna verde y piparra vasca.',
-                    desc_en: 'Savory appetizer skewer with oil-cured sun-dried tomato, green olive and Basque pepper.',
-                    ingredients: ['12 aceitunas manzanilla', '12 mitades de tomate seco en aceite', '12 piparras en vinagre', 'AOVE'],
-                    ingredients_en: ['12 green olives', '12 oil-packed sun-dried tomato halves', '12 pickled guindilla peppers', 'EVOO'],
-                    steps: ['Inserta en cada palillo una aceituna, la piparra troceada y el tomate seco doblado.', 'Sirve frío con un chorrito de aceite de oliva virgen extra.'],
-                    steps_en: ['Skewer an olive, sliced pickled pepper and folded sun-dried tomato.', 'Serve chilled drizzled with extra virgin olive oil.']
-                }
-            },
-            {
-                id: 'f10',
-                name: 'Arroz con leche cremoso aromatizado con limón y canela',
-                name_en: 'Creamy rice pudding infused with lemon zest and cinnamon',
-                moment: 'postre',
-                time: 40,
-                isVegan: false,
-                desc: 'Postre tradicional cocido lentamente hasta lograr una textura melosa con perfume cítrico.',
-                desc_en: 'Traditional slow-simmered velvety rice pudding scented with lemon peel and cinnamon.',
-                ingredients: ['100 g de arroz bomba', '1 litro de leche entera', '80 g de azúcar', '1 rama de canela', 'Piel de 1/2 limón', 'Canela en polvo'],
-                ingredients_en: ['100 g short-grain rice', '1 liter whole milk', '80 g sugar', '1 cinnamon stick', 'Peel of 1/2 lemon', 'Ground cinnamon'],
-                steps: ['Calienta la leche con la rama de canela y la piel de limón sin parte blanca.', 'Añade el arroz y cocina a fuego muy suave durante 35 minutos removiendo con frecuencia.', 'Incorpora el azúcar los últimos 5 minutos, retira los aromáticos y espolvorea canela al servir.'],
-                steps_en: ['Heat milk with cinnamon stick and lemon peel.', 'Stir in rice and simmer very gently for 35 minutes, stirring often.', 'Add sugar during the last 5 minutes, remove aromatics and dust with ground cinnamon.'],
-                vudyAlt: {
-                    name: 'Arroz con leche de coco y avena con limón y canela',
-                    name_en: 'Coconut and oat milk rice pudding with lemon and cinnamon',
-                    desc: 'Versión 100% vegetal ultra cremosa de arroz con leche con perfume de canela y limón.',
-                    desc_en: 'Ultra-creamy 100% plant-based rice pudding infused with cinnamon and lemon.',
-                    ingredients: ['100 g de arroz redondo', '600 ml de bebida de avena', '400 ml de leche de coco', '75 g de azúcar panela', 'Canela en rama y piel de limón'],
-                    ingredients_en: ['100 g short-grain rice', '600 ml oat milk', '400 ml coconut milk', '75 g panela sugar', 'Cinnamon stick & lemon peel'],
-                    steps: ['Cuece el arroz en la mezcla de bebidas vegetales con la canela y la piel de limón 35 minutos.', 'Añade el azúcar al final, remueve hasta integrar y deja templar antes de espolvorear canela.'],
-                    steps_en: ['Simmer rice in the plant milks with cinnamon and lemon peel for 35 minutes.', 'Stir in sugar at the end, let cool slightly and dust with cinnamon.']
-                }
-            }
-        ];
-
-        const DEFAULT_PUDY_MEALS = [];
-
         const COUNTRY_STEM_ALIASES = {
             'espana': ['Espana', 'España', 'Espa¤a'],
             'estados unidos': ['Estados Unidos', 'Estados unidos', 'EE. UU.', 'EEUU'],
             'lituania': ['Lituania', 'Lituani'],
-            'hungria': ['Hungria', 'Hungría', 'Hungria'],
+            'hungria': ['Hungria', 'Hungría'],
             'svalbard': ['Svalbard', 'Svalvard'],
             'kirguistan': ['Kirguistan', 'Kirguistán'],
             'republica democratica del congo': ['RD Congo', 'Republica Democratica del Congo'],
@@ -742,7 +642,7 @@
             'catar': ['Qatar', 'Catar'],
             'botsuana': ['Botswana', 'Botsuana'],
             'malaui': ['Malawi', 'Malaui'],
-            'suazilandia': ['Swazilandia', 'Suazilandia', Esuatini, Eswatini],
+            'suazilandia': ['Swazilandia', 'Suazilandia'],
             'zimbabue': ['Zimbabwe', 'Zimbabue'],
             'corea del norte': ['Corea Norte', 'Corea del Norte'],
             'corea del sur': ['Corea Sur', 'Corea del Sur']
@@ -840,29 +740,27 @@
                     imgEl.classList.add('hidden');
                 }
             } catch (e) {
-                try {
-                    const list = JSON.parse(imgEl.dataset.photoCandidates || '[]');
-                    const nextIdx = (parseInt(imgEl.dataset.photoIdx || '0', 10) || 0) + 1;
-                    if (nextIdx < list.length) {
-                        imgEl.dataset.photoIdx = String(nextIdx);
-                        imgEl.src = list[nextIdx];
-                    } else {
-                        imgEl.classList.add('hidden');
-                    }
-                } catch (_) {
-                    imgEl.classList.add('hidden');
-                }
+                imgEl.classList.add('hidden');
             }
         }
 
-        function formatIngredientFromJson(ing) {
+        function formatScaledIngredient(ing, factor) {
             if (typeof ing === 'string') return ing;
             const name = (ing.name || '').trim();
-            const qty = ing.quantity;
             const unit = (ing.unit || '').trim();
             const notes = (ing.notes || '').trim();
+            let qtyStr = '';
+            if (ing.quantity !== undefined && ing.quantity !== null && ing.quantity !== '') {
+                const num = parseFloat(ing.quantity);
+                if (!isNaN(num)) {
+                    const scaled = Math.round(num * factor * 100) / 100;
+                    qtyStr = Number.isInteger(scaled) ? String(scaled) : scaled.toFixed(1).replace(/\.0$/, '');
+                } else {
+                    qtyStr = String(ing.quantity);
+                }
+            }
             const parts = [];
-            if (qty !== undefined && qty !== null && qty !== '') parts.push(String(qty));
+            if (qtyStr) parts.push(qtyStr);
             if (unit) parts.push(unit);
             if (name) parts.push(name);
             let txt = parts.join(' ').trim();
@@ -870,74 +768,127 @@
             return txt;
         }
 
-        function formatStepsFromJson(steps) {
+        function normalizeStepsArray(steps) {
             if (!Array.isArray(steps)) return [];
             return [...steps]
                 .sort((a, b) => (a.order || 0) - (b.order || 0))
-                .map(s => (typeof s === 'string' ? s : (s.text || '')))
-                .filter(Boolean);
+                .map(s => {
+                    if (typeof s === 'string') {
+                        const m = s.match(/(\d+)\s*(min|minutos|minutes)/i);
+                        return { text: s, minutes: m ? parseInt(m[1], 10) : 0 };
+                    }
+                    const txt = s.text || '';
+                    const m = txt.match(/(\d+)\s*(min|minutos|minutes)/i);
+                    return { text: txt, minutes: s.minutes || (m ? parseInt(m[1], 10) : 0) };
+                })
+                .filter(item => item.text);
         }
 
-        function mapJsonRecipeEntry(r, continent) {
-            const ings = (r.ingredients || []).map(formatIngredientFromJson);
-            const steps = formatStepsFromJson(r.steps || []);
-            return {
+        function detectAllergensFromIngredients(ings) {
+            const text = (ings || []).map(i => typeof i === 'string' ? i : (i.name || '')).join(' ').toLowerCase();
+            const found = [];
+            if (/trigo|pan|harina|pasta|fideo|pita|avena|cebada|cusc[uú]s/.test(text)) found.push('gluten');
+            if (/leche|queso|yogur|nata|mantequilla|crema/.test(text)) found.push('dairy');
+            if (/huevo/.test(text)) found.push('egg');
+            if (/nuez|nueces|almendra|avellana|cacahuete|pistacho|anacardo/.test(text)) found.push('nuts');
+            if (/soja|tofu|edamame|salsa de soja/.test(text)) found.push('soy');
+            if (/anchoa|pescado|at[uú]n|salm[oó]n|merluza|bacalao/.test(text)) found.push('fish');
+            if (/tahini|s[eé]samo/.test(text)) found.push('sesame');
+            return found;
+        }
+
+        function mapUnifiedJsonRecipe(r, defaultContinent) {
+            const rawIngs = r.ingredients || [];
+            const rawIngsEn = r.ingredients_en || rawIngs;
+            const steps = normalizeStepsArray(r.steps || []);
+            const stepsEn = normalizeStepsArray(r.steps_en || r.steps || []);
+            const allergens = Array.isArray(r.allergens) ? r.allergens : detectAllergensFromIngredients(rawIngs);
+
+            const mapped = {
                 id: r.id,
                 country: r.country || '',
                 countryCode: r.countryCode || '',
                 flag: r.flag || '',
-                continent: continent || 'europa',
-                moment: 'comida',
-                name: r.title || '',
-                name_en: r.title || '',
-                desc: r.description || '',
-                desc_en: r.description || '',
-                time: r.totalMinutes || 30,
+                continent: r.continent || defaultContinent || 'europa',
+                moment: r.moment || 'comida',
+                name: r.title || r.name || '',
+                name_en: r.title_en || r.name_en || r.title || r.name || '',
+                desc: r.description || r.desc || '',
+                desc_en: r.description_en || r.desc_en || r.description || r.desc || '',
+                time: r.totalMinutes || r.time || 30,
                 servings: r.servings || 4,
-                tip: r.tip || r.veganNote || '',
-                ingredients: ings,
-                ingredients_en: ings,
-                steps: steps,
-                steps_en: steps,
-                isVegan: Boolean(r.isNaturallyVegan || r.variant === 'vegana')
+                allergens: allergens,
+                rawIngredients: rawIngs,
+                rawIngredients_en: rawIngsEn,
+                stepsObj: steps,
+                stepsObj_en: stepsEn,
+                isVegan: Boolean(r.isNaturallyVegan || r.isVegan || r.variant === 'vegana')
             };
+
+            if (r.vudyAlt) {
+                mapped.vudyAlt = mapUnifiedJsonRecipe({
+                    ...r.vudyAlt,
+                    id: r.id + '_v',
+                    country: r.country,
+                    continent: mapped.continent,
+                    moment: mapped.moment,
+                    servings: r.vudyAlt.servings || mapped.servings,
+                    isNaturallyVegan: true
+                }, mapped.continent);
+            }
+            return mapped;
         }
 
-        async function syncPudyJsonIfAvailable() {
+        // Idea 10: Carga externa desde recetas-fudy.json y recetas-pudy.json
+        async function syncExternalRecipesJson() {
             if (window.location.protocol === 'file:') return;
+
             try {
-                const res = await fetch('./recetas-pudy.json', { cache: 'no-store' });
-                if (!res.ok) return;
-                const data = await res.json();
-                const list = Array.isArray(data?.recipes) ? data.recipes : [];
-                if (!list.length) return;
-
-                const contByCountry = {};
-                DEFAULT_PUDY_MEALS.forEach(m => {
-                    if (m.country && m.continent) contByCountry[m.country] = m.continent;
-                });
-                contByCountry['Islas Åland'] = 'europa';
-                contByCountry['Puerto Rico'] = 'america';
-                contByCountry['Eritrea'] = 'africa';
-
-                const veganById = new Map();
-                list.filter(r => r.variant === 'vegana').forEach(r => veganById.set(r.id, r));
-
-                const mapped = list.filter(r => r.variant === 'tradicional').map(trad => {
-                    const cont = contByCountry[trad.country] || 'europa';
-                    const meal = mapJsonRecipeEntry(trad, cont);
-                    const vegRaw = (trad.veganAlternativeId && veganById.get(trad.veganAlternativeId))
-                        || list.find(r => r.variant === 'vegana' && (r.parentRecipeId === trad.id || r.country === trad.country));
-                    if (vegRaw && !meal.isVegan) {
-                        meal.vudyAlt = mapJsonRecipeEntry(vegRaw, cont);
+                const resFudy = await fetch('./recetas-fudy.json', { cache: 'no-store' });
+                if (resFudy.ok) {
+                    const dataFudy = await resFudy.json();
+                    const listFudy = Array.isArray(dataFudy?.recipes) ? dataFudy.recipes : [];
+                    if (listFudy.length) {
+                        const customMeals = fudyMeals.filter(m => String(m.id).startsWith('custom_'));
+                        const mappedFudy = listFudy.map(r => mapUnifiedJsonRecipe(r, 'europa'));
+                        fudyMeals = [...customMeals, ...mappedFudy];
+                        saveFudyMeals();
+                        renderMeals();
                     }
-                    return meal;
-                });
+                }
+            } catch (e) {}
 
-                if (mapped.length) {
-                    pudyMeals = mapped;
-                    localStorage.setItem(PUDY_STORAGE_KEY, JSON.stringify(pudyMeals));
-                    renderMeals();
+            try {
+                const resPudy = await fetch('./recetas-pudy.json', { cache: 'no-store' });
+                if (resPudy.ok) {
+                    const dataPudy = await resPudy.json();
+                    const listPudy = Array.isArray(dataPudy?.recipes) ? dataPudy.recipes : [];
+                    if (listPudy.length) {
+                        const contByCountry = {
+                            'Islas Åland': 'europa',
+                            'Puerto Rico': 'america',
+                            'Eritrea': 'africa'
+                        };
+                        const veganById = new Map();
+                        listPudy.filter(r => r.variant === 'vegana').forEach(r => veganById.set(r.id, r));
+
+                        const mappedPudy = listPudy.filter(r => r.variant === 'tradicional').map(trad => {
+                            const cont = trad.continent || contByCountry[trad.country] || 'europa';
+                            const meal = mapUnifiedJsonRecipe(trad, cont);
+                            const vegRaw = (trad.veganAlternativeId && veganById.get(trad.veganAlternativeId))
+                                || listPudy.find(r => r.variant === 'vegana' && (r.parentRecipeId === trad.id || r.country === trad.country));
+                            if (vegRaw && !meal.isVegan) {
+                                meal.vudyAlt = mapUnifiedJsonRecipe(vegRaw, cont);
+                            }
+                            return meal;
+                        });
+
+                        if (mappedPudy.length) {
+                            pudyMeals = mappedPudy;
+                            localStorage.setItem(PUDY_STORAGE_KEY, JSON.stringify(pudyMeals));
+                            renderMeals();
+                        }
+                    }
                 }
             } catch (e) {}
         }
@@ -945,7 +896,9 @@
         let fudyMeals = [];
         let pudyMeals = [];
         let barMenu = { desayuno: [], comida: [], merienda: [], cena: [], picoteo: [], postre: [] };
+        let barPresets = [];
         let weeklyPlanner = {};
+        let shoppingChecked = {};
 
         let currentLang = localStorage.getItem(LANG_KEY) || 'es';
         let themeMode = localStorage.getItem(THEME_KEY) || 'auto';
@@ -955,7 +908,19 @@
         let activeContinent = 'todos';
         let searchQuery = '';
         let timeFilter = 'todos';
+        let excludedAllergens = new Set();
+        let fridgeIngredients = [];
+        let fridgeMatchMode = 'any';
         let cardVeganOverrides = {};
+
+        // Estado modal receta y modo cocina
+        let activeModalRecipeId = null;
+        let activeModalServings = 4;
+        let cookStepsList = [];
+        let cookCurrentStepIdx = 0;
+        let cookTimerRemainingSec = 0;
+        let cookTimerTotalSec = 0;
+        let cookTimerInterval = null;
 
         function t(key) {
             return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key;
@@ -992,16 +957,16 @@
         function loadData() {
             try {
                 const savedFudy = JSON.parse(localStorage.getItem(FUDY_STORAGE_KEY));
-                fudyMeals = Array.isArray(savedFudy) && savedFudy.length ? savedFudy : DEFAULT_FUDY_MEALS;
+                fudyMeals = Array.isArray(savedFudy) ? savedFudy : [];
             } catch (e) {
-                fudyMeals = DEFAULT_FUDY_MEALS;
+                fudyMeals = [];
             }
 
             try {
                 const savedPudy = JSON.parse(localStorage.getItem(PUDY_STORAGE_KEY));
-                pudyMeals = Array.isArray(savedPudy) && savedPudy.length ? savedPudy : DEFAULT_PUDY_MEALS;
+                pudyMeals = Array.isArray(savedPudy) ? savedPudy : [];
             } catch (e) {
-                pudyMeals = DEFAULT_PUDY_MEALS;
+                pudyMeals = [];
             }
 
             try {
@@ -1014,8 +979,18 @@
             } catch (e) {}
 
             try {
+                const savedPresets = JSON.parse(localStorage.getItem(BAR_PRESETS_KEY));
+                barPresets = Array.isArray(savedPresets) ? savedPresets : [];
+            } catch (e) {}
+
+            try {
                 const savedPlan = JSON.parse(localStorage.getItem(PLANNER_KEY));
                 if (savedPlan && typeof savedPlan === 'object') weeklyPlanner = savedPlan;
+            } catch (e) {}
+
+            try {
+                const savedChecked = JSON.parse(localStorage.getItem(SHOPPING_CHECKED_KEY));
+                if (savedChecked && typeof savedChecked === 'object') shoppingChecked = savedChecked;
             } catch (e) {}
         }
 
@@ -1028,8 +1003,16 @@
             updateBarBadge();
         }
 
+        function saveBarPresets() {
+            localStorage.setItem(BAR_PRESETS_KEY, JSON.stringify(barPresets));
+        }
+
         function savePlanner() {
             localStorage.setItem(PLANNER_KEY, JSON.stringify(weeklyPlanner));
+        }
+
+        function saveShoppingChecked() {
+            localStorage.setItem(SHOPPING_CHECKED_KEY, JSON.stringify(shoppingChecked));
         }
 
         function showToast(msg) {
@@ -1089,7 +1072,7 @@
                 if (barMenuBtn) barMenuBtn.className = 'px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-white/10 dark:hover:bg-white/20 text-[#0B3849] dark:text-white border border-sky-200 dark:border-white/15 font-semibold text-xs sm:text-sm transition-colors cursor-pointer';
                 if (barBadge) barBadge.className = 'ml-1 px-1.5 py-0.5 text-[11px] rounded-full bg-[#0B3849] text-white font-bold';
                 if (searchInput) searchInput.className = 'w-full pl-10 pr-10 py-2.5 rounded-2xl bg-white dark:bg-white/10 border border-sky-200 dark:border-white/15 text-sm text-[#0B3849] dark:text-white placeholder:text-[#0B3849]/55 dark:placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-[#0B3849]/30 focus:border-[#0B3849] transition-all';
-                if (timeSelect) timeSelect.className = 'w-full appearance-none pl-9 pr-9 py-2.5 rounded-2xl bg-white dark:bg-white/10 border border-sky-200 dark:border-white/15 text-xs sm:text-sm font-medium text-[#0B3849] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0B3849]/30 cursor-pointer';
+                if (timeSelect) timeSelect.className = 'w-full appearance-none pl-9 pr-9 py-2 rounded-2xl bg-white dark:bg-white/10 border border-sky-200 dark:border-white/15 text-xs sm:text-sm font-medium text-[#0B3849] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0B3849]/30 cursor-pointer';
                 if (resetBtn) resetBtn.className = 'px-4 py-2 rounded-xl bg-[#0B3849] hover:bg-[#072632] text-white text-sm font-semibold transition-colors cursor-pointer';
             } else if (isVudyMode) {
                 document.documentElement.dataset.brand = 'vudy';
@@ -1113,7 +1096,7 @@
                 if (barMenuBtn) barMenuBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-white/10 dark:hover:bg-white/20 text-[#1D3A1C] dark:text-white border border-emerald-200 dark:border-white/15 font-semibold text-xs sm:text-sm transition-colors cursor-pointer';
                 if (barBadge) barBadge.className = 'ml-1 px-1.5 py-0.5 text-[11px] rounded-full bg-[#1D3A1C] text-white font-bold';
                 if (searchInput) searchInput.className = 'w-full pl-10 pr-10 py-2.5 rounded-2xl bg-white dark:bg-white/10 border border-emerald-200 dark:border-white/15 text-sm text-[#1D3A1C] dark:text-white placeholder:text-[#1D3A1C]/55 dark:placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-[#1D3A1C]/30 focus:border-[#1D3A1C] transition-all';
-                if (timeSelect) timeSelect.className = 'w-full appearance-none pl-9 pr-9 py-2.5 rounded-2xl bg-white dark:bg-white/10 border border-emerald-200 dark:border-white/15 text-xs sm:text-sm font-medium text-[#1D3A1C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D3A1C]/30 cursor-pointer';
+                if (timeSelect) timeSelect.className = 'w-full appearance-none pl-9 pr-9 py-2 rounded-2xl bg-white dark:bg-white/10 border border-emerald-200 dark:border-white/15 text-xs sm:text-sm font-medium text-[#1D3A1C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D3A1C]/30 cursor-pointer';
                 if (resetBtn) resetBtn.className = 'px-4 py-2 rounded-xl bg-[#1D3A1C] hover:bg-[#132812] text-white text-sm font-semibold transition-colors cursor-pointer';
             } else {
                 document.documentElement.dataset.brand = 'fudy';
@@ -1137,7 +1120,7 @@
                 if (barMenuBtn) barMenuBtn.className = 'px-3.5 py-2 rounded-xl bg-[#f4ece4] hover:bg-[#e8dacb] dark:bg-white/10 dark:hover:bg-white/20 text-[#492318] dark:text-white border border-[#d6c2ae] dark:border-white/15 font-semibold text-xs sm:text-sm transition-colors cursor-pointer';
                 if (barBadge) barBadge.className = 'ml-1 px-1.5 py-0.5 text-[11px] rounded-full bg-[#492318] text-white font-bold';
                 if (searchInput) searchInput.className = 'w-full pl-10 pr-10 py-2.5 rounded-2xl bg-[#fbf8f5] dark:bg-white/10 border border-[#dccbc0] dark:border-white/15 text-sm text-[#492318] dark:text-white placeholder:text-[#492318]/55 dark:placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-[#492318]/30 focus:border-[#492318] transition-all';
-                if (timeSelect) timeSelect.className = 'w-full appearance-none pl-9 pr-9 py-2.5 rounded-2xl bg-[#fbf8f5] dark:bg-white/10 border border-[#dccbc0] dark:border-white/15 text-xs sm:text-sm font-medium text-[#492318] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#492318]/30 cursor-pointer';
+                if (timeSelect) timeSelect.className = 'w-full appearance-none pl-9 pr-9 py-2 rounded-2xl bg-[#fbf8f5] dark:bg-white/10 border border-[#dccbc0] dark:border-white/15 text-xs sm:text-sm font-medium text-[#492318] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#492318]/30 cursor-pointer';
                 if (resetBtn) resetBtn.className = 'px-4 py-2 rounded-xl bg-[#492318] hover:bg-[#36180f] text-white text-sm font-semibold transition-colors cursor-pointer';
             }
             refreshMomentTabStyles();
@@ -1159,16 +1142,27 @@
             }
         }
 
-        function resolveMealDisplay(meal) {
+        function resolveMealDisplay(meal, customServings = null) {
             const useAlt = !meal.isVegan && meal.vudyAlt && (isVudyMode || cardVeganOverrides[meal.id]);
             const source = useAlt ? meal.vudyAlt : meal;
+            const baseServings = source.servings || meal.servings || 4;
+            const targetServings = customServings || baseServings;
+            const factor = targetServings / baseServings;
+
+            const rawIngList = (currentLang === 'en' && source.rawIngredients_en) ? source.rawIngredients_en : (source.rawIngredients || []);
+            const formattedIngs = rawIngList.map(i => formatScaledIngredient(i, factor));
+            const stepsList = (currentLang === 'en' && source.stepsObj_en) ? source.stepsObj_en : (source.stepsObj || []);
+
             return {
                 id: meal.id,
                 name: currentLang === 'en' && source.name_en ? source.name_en : source.name,
                 desc: currentLang === 'en' && source.desc_en ? source.desc_en : source.desc,
-                ingredients: currentLang === 'en' && source.ingredients_en ? source.ingredients_en : source.ingredients,
-                steps: currentLang === 'en' && source.steps_en ? source.steps_en : source.steps,
+                rawIngredients: rawIngList,
+                ingredients: formattedIngs,
+                stepsObj: stepsList,
                 time: source.time || meal.time,
+                servings: baseServings,
+                allergens: source.allergens || meal.allergens || [],
                 moment: meal.moment || 'comida',
                 country: meal.country || '',
                 flag: meal.flag || '',
@@ -1195,8 +1189,29 @@
                 if (timeFilter === 'medio' && (meal.time < 25 || meal.time > 40)) return false;
                 if (timeFilter === 'elaborado' && meal.time < 45) return false;
 
+                const disp = resolveMealDisplay(meal);
+
+                // Filtro de exclusión de alérgenos (Idea 7)
+                if (excludedAllergens.size > 0) {
+                    const dishAllergens = disp.allergens || [];
+                    for (const ex of excludedAllergens) {
+                        if (dishAllergens.includes(ex)) return false;
+                    }
+                }
+
+                // Filtro Modo Nevera (Idea 2)
+                if (fridgeIngredients.length > 0) {
+                    const ingText = (disp.ingredients || []).join(' ').toLowerCase();
+                    if (fridgeMatchMode === 'all') {
+                        const allMatch = fridgeIngredients.every(fi => ingText.includes(fi));
+                        if (!allMatch) return false;
+                    } else {
+                        const anyMatch = fridgeIngredients.some(fi => ingText.includes(fi));
+                        if (!anyMatch) return false;
+                    }
+                }
+
                 if (q) {
-                    const disp = resolveMealDisplay(meal);
                     const haystack = [
                         disp.name,
                         disp.desc,
@@ -1238,6 +1253,10 @@
 
                 const plantBadge = m.isPlantBased
                     ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-100 dark:bg-white/15 text-[#1D3A1C] dark:text-white border border-emerald-200 dark:border-white/15">${t('vegan_badge')}</span>`
+                    : '';
+
+                const allergenPills = (m.allergens || []).length
+                    ? `<div class="flex flex-wrap gap-1 pt-0.5">${m.allergens.map(al => `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100/80 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200">${I18N[currentLang].allergens[al] || al}</span>`).join('')}</div>`
                     : '';
 
                 const vudyCardBtn = (m.hasVudyAlt && !isVudyMode)
@@ -1286,6 +1305,7 @@
 
                                 <h3 class="text-base sm:text-lg font-extrabold text-[#492318] dark:text-white leading-snug">${m.name}</h3>
                                 <p class="text-xs sm:text-sm text-[#492318]/85 dark:text-white/85 leading-relaxed">${m.desc}</p>
+                                ${allergenPills}
                             </div>
                         </div>
 
@@ -1305,15 +1325,38 @@
             }).join('');
         }
 
-        function openRecipeModal(id) {
-            const raw = fudyMeals.find(m => m.id === id) || pudyMeals.find(m => m.id === id);
+        function refreshRecipeModalContent() {
+            if (!activeModalRecipeId) return;
+            const raw = fudyMeals.find(m => m.id === activeModalRecipeId) || pudyMeals.find(m => m.id === activeModalRecipeId);
             if (!raw) return;
-            const m = resolveMealDisplay(raw);
 
+            const m = resolveMealDisplay(raw, activeModalServings);
             document.getElementById('recipeModalTitle').textContent = m.name;
             document.getElementById('recipeModalDesc').textContent = m.desc;
             document.getElementById('recipeIngredientsHeading').textContent = t('ingredients_title');
             document.getElementById('recipeStepsHeading').textContent = t('steps_title');
+            document.getElementById('currentServingsDisplay').textContent = activeModalServings;
+
+            document.getElementById('recipeModalIngredients').innerHTML = (m.ingredients || [])
+                .map(ing => `<li class="flex items-start gap-2"><span class="text-[#492318] dark:text-amber-200 font-bold">•</span><span>${ing}</span></li>`)
+                .join('');
+
+            cookStepsList = m.stepsObj || [];
+            document.getElementById('recipeModalSteps').innerHTML = cookStepsList
+                .map((stepObj, i) => `
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-[#efe6dd] dark:bg-white/15 text-[#492318] dark:text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                        <span class="leading-relaxed">${stepObj.text}</span>
+                    </li>
+                `).join('');
+        }
+
+        function openRecipeModal(id) {
+            const raw = fudyMeals.find(m => m.id === id) || pudyMeals.find(m => m.id === id);
+            if (!raw) return;
+            activeModalRecipeId = id;
+            const m = resolveMealDisplay(raw);
+            activeModalServings = m.servings || 4;
 
             const modalPhoto = document.getElementById('recipeModalPhoto');
             const candidates = m.country ? getPhotoCandidates(m.country, m.isPlantBased) : [];
@@ -1342,19 +1385,57 @@
             }
             document.getElementById('recipeModalBadges').innerHTML = badgesHtml.join('');
 
-            document.getElementById('recipeModalIngredients').innerHTML = (m.ingredients || [])
-                .map(ing => `<li class="flex items-start gap-2"><span class="text-[#492318] dark:text-amber-200 font-bold">•</span><span>${ing}</span></li>`)
-                .join('');
-
-            document.getElementById('recipeModalSteps').innerHTML = (m.steps || [])
-                .map((step, i) => `
-                    <li class="flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-[#efe6dd] dark:bg-white/15 text-[#492318] dark:text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-                        <span class="leading-relaxed">${step}</span>
-                    </li>
-                `).join('');
-
+            refreshRecipeModalContent();
             document.getElementById('recipeModal').classList.remove('hidden');
+        }
+
+        // Idea 4: Modo Cocina Paso a Paso + Temporizadores
+        function formatTimer(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function stopCookTimer() {
+            if (cookTimerInterval) {
+                clearInterval(cookTimerInterval);
+                cookTimerInterval = null;
+            }
+            const btn = document.getElementById('cookTimerStartPauseBtn');
+            if (btn) btn.textContent = 'Iniciar';
+        }
+
+        function renderCookStep() {
+            stopCookTimer();
+            const total = cookStepsList.length || 1;
+            const stepObj = cookStepsList[cookCurrentStepIdx] || { text: '', minutes: 0 };
+
+            document.getElementById('cookModeStepCounter').textContent = `Paso ${cookCurrentStepIdx + 1} de ${total}`;
+            document.getElementById('cookModeStepBadge').textContent = cookCurrentStepIdx + 1;
+            document.getElementById('cookModeStepText').textContent = stepObj.text;
+
+            const prevBtn = document.getElementById('cookPrevStepBtn');
+            const nextBtn = document.getElementById('cookNextStepBtn');
+            prevBtn.disabled = cookCurrentStepIdx === 0;
+            nextBtn.textContent = cookCurrentStepIdx === total - 1 ? 'Finalizar ✓' : 'Siguiente →';
+
+            const timerBox = document.getElementById('cookTimerBox');
+            if (stepObj.minutes && stepObj.minutes > 0) {
+                cookTimerTotalSec = stepObj.minutes * 60;
+                cookTimerRemainingSec = cookTimerTotalSec;
+                document.getElementById('cookTimerDisplay').textContent = formatTimer(cookTimerRemainingSec);
+                timerBox.classList.remove('hidden');
+            } else {
+                timerBox.classList.add('hidden');
+            }
+        }
+
+        function openCookMode() {
+            if (!cookStepsList.length) return;
+            cookCurrentStepIdx = 0;
+            document.getElementById('cookModeDishTitle').textContent = document.getElementById('recipeModalTitle').textContent;
+            renderCookStep();
+            document.getElementById('cookModeModal').classList.remove('hidden');
         }
 
         function toggleBarDish(id) {
@@ -1380,10 +1461,80 @@
             renderMeals();
         }
 
+        // Idea 6: Historial de cartas guardadas y descarga como imagen PNG
+        function renderBarPresetsBar() {
+            const bar = document.getElementById('barPresetsBar');
+            if (!bar) return;
+            if (!barPresets.length) {
+                bar.innerHTML = `<span class="text-xs text-[#492318]/65 dark:text-white/65">Cartas guardadas: ninguna todavía</span>`;
+                return;
+            }
+            bar.innerHTML = `<span class="text-xs font-bold text-[#492318]/75 dark:text-white/75 mr-1">Cartas guardadas:</span>` +
+                barPresets.map((p, idx) => `
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-white/15 border border-[#dccbc0] dark:border-white/15 text-xs">
+                        <button type="button" data-load-preset="${idx}" class="font-bold text-[#492318] dark:text-white hover:underline cursor-pointer">${p.name}</button>
+                        <button type="button" data-del-preset="${idx}" class="text-rose-700 dark:text-rose-300 font-bold cursor-pointer">×</button>
+                    </div>
+                `).join('');
+        }
+
+        function downloadBarAsImage() {
+            const lines = ['CARTA FÜDY', ''];
+            BAR_SECTIONS.forEach(sec => {
+                const ids = barMenu[sec] || [];
+                if (ids.length) {
+                    lines.push(I18N[currentLang].moments[sec].toUpperCase());
+                    ids.forEach(id => {
+                        const raw = fudyMeals.find(m => m.id === id);
+                        if (raw) lines.push(`  • ${resolveMealDisplay(raw).name}`);
+                    });
+                    lines.push('');
+                }
+            });
+            if (lines.length <= 2) lines.push('(Carta vacía)');
+
+            const canvas = document.createElement('canvas');
+            const width = 900;
+            const lineHeight = 36;
+            const height = Math.max(420, 140 + lines.length * lineHeight);
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#fbf8f5';
+            ctx.fillRect(0, 0, width, height);
+            ctx.strokeStyle = '#492318';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(24, 24, width - 48, height - 48);
+
+            let y = 90;
+            lines.forEach((line, i) => {
+                if (i === 0) {
+                    ctx.font = 'bold 34px Inter, sans-serif';
+                    ctx.fillStyle = '#492318';
+                } else if (line && !line.startsWith('  •')) {
+                    ctx.font = 'bold 20px Inter, sans-serif';
+                    ctx.fillStyle = '#7c3f2c';
+                } else {
+                    ctx.font = '18px Inter, sans-serif';
+                    ctx.fillStyle = '#2d1a10';
+                }
+                ctx.fillText(line, 60, y);
+                y += lineHeight;
+            });
+
+            const link = document.createElement('a');
+            link.download = 'carta-fudy.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Imagen de la carta descargada');
+        }
+
         function renderBarModal() {
             document.getElementById('barModalTitle').textContent = t('bar_title');
             document.getElementById('barModalSubtitle').textContent = t('bar_subtitle');
             document.getElementById('copyBarBtn').textContent = t('copy_bar');
+            renderBarPresetsBar();
 
             const container = document.getElementById('barModalContent');
             container.innerHTML = BAR_SECTIONS.map(sec => {
@@ -1412,6 +1563,71 @@
                     </div>
                 `;
             }).join('');
+        }
+
+        // Idea 1: Lista de la Compra Automática agregada desde el Menú Semanal
+        function buildAggregatedShoppingList() {
+            const agg = new Map();
+            DAYS_KEYS.forEach(day => {
+                const dayPlan = weeklyPlanner[day] || {};
+                SLOT_KEYS.forEach(slot => {
+                    const id = dayPlan[slot];
+                    if (!id) return;
+                    const raw = fudyMeals.find(m => m.id === id);
+                    if (!raw) return;
+                    const disp = resolveMealDisplay(raw);
+                    (disp.rawIngredients || []).forEach(ing => {
+                        const name = (typeof ing === 'string' ? ing : (ing.name || '')).trim();
+                        if (!name) return;
+                        const unit = (typeof ing === 'object' && ing.unit ? ing.unit : '').trim();
+                        const qty = (typeof ing === 'object' && ing.quantity !== undefined) ? parseFloat(ing.quantity) : NaN;
+                        const key = `${name.toLowerCase()}|${unit.toLowerCase()}`;
+                        if (!agg.has(key)) {
+                            agg.set(key, { key, name, unit, qty: isNaN(qty) ? null : qty, count: 1 });
+                        } else {
+                            const entry = agg.get(key);
+                            entry.count += 1;
+                            if (!isNaN(qty) && entry.qty !== null) entry.qty += qty;
+                        }
+                    });
+                });
+            });
+            return Array.from(agg.values());
+        }
+
+        function renderShoppingListPanel() {
+            const panel = document.getElementById('shoppingListPanel');
+            if (!panel) return;
+            const items = buildAggregatedShoppingList();
+
+            if (!items.length) {
+                panel.innerHTML = `<p class="text-sm text-center text-[#492318]/75 dark:text-white/75 py-8">Asigna platos en el Menú Semanal para generar automáticamente tu lista de la compra.</p>`;
+                return;
+            }
+
+            const linesHtml = items.map(item => {
+                const checked = Boolean(shoppingChecked[item.key]);
+                const qtyLabel = item.qty !== null
+                    ? `${Math.round(item.qty * 100) / 100} ${item.unit}`.trim()
+                    : (item.count > 1 ? `x${item.count}` : '');
+                return `
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#fbf8f5] dark:bg-white/10 border border-[#e4d6c8] dark:border-white/15 cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" data-shop-key="${item.key}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-[#492318] rounded cursor-pointer">
+                            <span class="text-sm font-medium ${checked ? 'line-through opacity-50' : 'text-[#492318] dark:text-white'}">${item.name}</span>
+                        </div>
+                        ${qtyLabel ? `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#efe6dd] dark:bg-white/15 text-[#492318] dark:text-white">${qtyLabel}</span>` : ''}
+                    </label>
+                `;
+            }).join('');
+
+            panel.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#492318]/80 dark:text-white/80">${items.length} ingredientes agrupados</span>
+                    <button type="button" id="copyShoppingListBtn" class="px-3 py-1.5 rounded-xl bg-[#492318] text-white text-xs font-bold cursor-pointer">Copiar lista</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${linesHtml}</div>
+            `;
         }
 
         function renderPlannerModal() {
@@ -1448,6 +1664,8 @@
                     </div>
                 `;
             }).join('');
+
+            renderShoppingListPanel();
         }
 
         function applyTranslations() {
@@ -1473,6 +1691,9 @@
 
             const bottomPlannerLabel = document.getElementById('bottomPlannerLabel');
             if (bottomPlannerLabel) bottomPlannerLabel.textContent = t('planner_btn');
+
+            const fridgeBtnLabel = document.getElementById('fridgeBtnLabel');
+            if (fridgeBtnLabel) fridgeBtnLabel.textContent = t('fridge_btn');
 
             document.querySelectorAll('.moment-tab').forEach(btn => {
                 const m = btn.dataset.moment;
@@ -1553,10 +1774,18 @@
             renderMeals();
         }
 
+        function updateFridgeChips() {
+            const box = document.getElementById('fridgeActiveChips');
+            if (!box) return;
+            box.innerHTML = fridgeIngredients.map(ing =>
+                `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#492318] text-white">${ing}</span>`
+            ).join('');
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             loadData();
             applyTranslations();
-            syncPudyJsonIfAvailable();
+            syncExternalRecipesJson();
 
             const recipeModalPhoto = document.getElementById('recipeModalPhoto');
             if (recipeModalPhoto) {
@@ -1634,6 +1863,41 @@
                 if (btn) setActiveContinentTab(btn.dataset.continent);
             });
 
+            // Modo Nevera (Idea 2)
+            document.getElementById('toggleFridgeBtn').addEventListener('click', () => {
+                document.getElementById('fridgePanel').classList.toggle('hidden');
+            });
+            document.getElementById('fridgeInput').addEventListener('input', e => {
+                fridgeIngredients = e.target.value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+                updateFridgeChips();
+                renderMeals();
+            });
+            document.getElementById('fridgeMatchMode').addEventListener('change', e => {
+                fridgeMatchMode = e.target.value;
+                renderMeals();
+            });
+            document.getElementById('clearFridgeBtn').addEventListener('click', () => {
+                fridgeIngredients = [];
+                document.getElementById('fridgeInput').value = '';
+                updateFridgeChips();
+                renderMeals();
+            });
+
+            // Exclusión de alérgenos (Idea 7)
+            document.getElementById('allergenFilterBar').addEventListener('click', e => {
+                const btn = e.target.closest('[data-exclude-allergen]');
+                if (!btn) return;
+                const al = btn.dataset.excludeAllergen;
+                if (excludedAllergens.has(al)) {
+                    excludedAllergens.delete(al);
+                    btn.classList.remove('bg-[#492318]', 'text-white', 'border-[#492318]');
+                } else {
+                    excludedAllergens.add(al);
+                    btn.classList.add('bg-[#492318]', 'text-white', 'border-[#492318]');
+                }
+                renderMeals();
+            });
+
             const searchInput = document.getElementById('searchInput');
             const clearSearchBtn = document.getElementById('clearSearchBtn');
             searchInput.addEventListener('input', () => {
@@ -1659,6 +1923,11 @@
                 clearSearchBtn.classList.add('hidden');
                 timeFilter = 'todos';
                 document.getElementById('timeFilterSelect').value = 'todos';
+                excludedAllergens.clear();
+                document.querySelectorAll('.allergen-chip').forEach(c => c.classList.remove('bg-[#492318]', 'text-white', 'border-[#492318]'));
+                fridgeIngredients = [];
+                document.getElementById('fridgeInput').value = '';
+                updateFridgeChips();
                 setActiveMomentTab('todos');
                 setActiveContinentTab('todos');
             });
@@ -1682,10 +1951,70 @@
                 }
             });
 
+            // Escalador de raciones (Idea 3)
+            document.getElementById('decreaseServingsBtn').addEventListener('click', () => {
+                if (activeModalServings > 1) {
+                    activeModalServings -= 1;
+                    refreshRecipeModalContent();
+                }
+            });
+            document.getElementById('increaseServingsBtn').addEventListener('click', () => {
+                if (activeModalServings < 20) {
+                    activeModalServings += 1;
+                    refreshRecipeModalContent();
+                }
+            });
+
+            // Modo Cocina (Idea 4)
+            document.getElementById('openCookModeBtn').addEventListener('click', openCookMode);
+            document.getElementById('closeCookModeBtn').addEventListener('click', () => {
+                stopCookTimer();
+                document.getElementById('cookModeModal').classList.add('hidden');
+            });
+            document.getElementById('cookPrevStepBtn').addEventListener('click', () => {
+                if (cookCurrentStepIdx > 0) {
+                    cookCurrentStepIdx -= 1;
+                    renderCookStep();
+                }
+            });
+            document.getElementById('cookNextStepBtn').addEventListener('click', () => {
+                if (cookCurrentStepIdx < cookStepsList.length - 1) {
+                    cookCurrentStepIdx += 1;
+                    renderCookStep();
+                } else {
+                    stopCookTimer();
+                    document.getElementById('cookModeModal').classList.add('hidden');
+                    showToast('¡Receta completada!');
+                }
+            });
+            document.getElementById('cookTimerStartPauseBtn').addEventListener('click', () => {
+                const btn = document.getElementById('cookTimerStartPauseBtn');
+                if (cookTimerInterval) {
+                    stopCookTimer();
+                    return;
+                }
+                btn.textContent = 'Pausar';
+                cookTimerInterval = setInterval(() => {
+                    if (cookTimerRemainingSec > 0) {
+                        cookTimerRemainingSec -= 1;
+                        document.getElementById('cookTimerDisplay').textContent = formatTimer(cookTimerRemainingSec);
+                    } else {
+                        stopCookTimer();
+                        showToast('¡Tiempo finalizado!');
+                    }
+                }, 1000);
+            });
+            document.getElementById('cookTimerResetBtn').addEventListener('click', () => {
+                stopCookTimer();
+                cookTimerRemainingSec = cookTimerTotalSec;
+                document.getElementById('cookTimerDisplay').textContent = formatTimer(cookTimerRemainingSec);
+            });
+
             document.getElementById('closeRecipeModalBtn').addEventListener('click', () => {
                 document.getElementById('recipeModal').classList.add('hidden');
             });
 
+            // Carta + Presets + Descarga imagen (Idea 6)
             document.getElementById('openBarMenuBtn').addEventListener('click', () => {
                 renderBarModal();
                 document.getElementById('barMenuModal').classList.remove('hidden');
@@ -1693,6 +2022,33 @@
             document.getElementById('closeBarModalBtn').addEventListener('click', () => {
                 document.getElementById('barMenuModal').classList.add('hidden');
             });
+            document.getElementById('saveBarPresetBtn').addEventListener('click', () => {
+                const name = `Carta ${barPresets.length + 1} (${new Date().toLocaleDateString()})`;
+                barPresets.push({ name, menu: JSON.parse(JSON.stringify(barMenu)) });
+                saveBarPresets();
+                renderBarPresetsBar();
+                showToast('Carta guardada en historial');
+            });
+            document.getElementById('barPresetsBar').addEventListener('click', e => {
+                const loadBtn = e.target.closest('[data-load-preset]');
+                if (loadBtn) {
+                    const p = barPresets[parseInt(loadBtn.dataset.loadPreset, 10)];
+                    if (p) {
+                        barMenu = JSON.parse(JSON.stringify(p.menu));
+                        saveBarMenu();
+                        renderBarModal();
+                        renderMeals();
+                        showToast(`Cargada: ${p.name}`);
+                    }
+                }
+                const delBtn = e.target.closest('[data-del-preset]');
+                if (delBtn) {
+                    barPresets.splice(parseInt(delBtn.dataset.delPreset, 10), 1);
+                    saveBarPresets();
+                    renderBarPresetsBar();
+                }
+            });
+            document.getElementById('downloadBarImgBtn').addEventListener('click', downloadBarAsImage);
             document.getElementById('barModalContent').addEventListener('click', e => {
                 const btn = e.target.closest('[data-remove-bar-id]');
                 if (!btn) return;
@@ -1725,12 +2081,49 @@
                 showToast(t('bar_copied'));
             });
 
+            // Planificador y Lista de Compra (Idea 1)
             document.getElementById('openPlannerBtn').addEventListener('click', () => {
                 renderPlannerModal();
                 document.getElementById('plannerModal').classList.remove('hidden');
             });
             document.getElementById('closePlannerModalBtn').addEventListener('click', () => {
                 document.getElementById('plannerModal').classList.add('hidden');
+            });
+            document.getElementById('tabWeekGridBtn').addEventListener('click', () => {
+                document.getElementById('plannerGrid').classList.remove('hidden');
+                document.getElementById('shoppingListPanel').classList.add('hidden');
+                document.getElementById('tabWeekGridBtn').className = 'px-3 py-1 rounded-lg bg-[#492318] text-white text-xs font-bold cursor-pointer';
+                document.getElementById('tabShoppingListBtn').className = 'px-3 py-1 rounded-lg text-[#492318] dark:text-white text-xs font-bold cursor-pointer';
+            });
+            document.getElementById('tabShoppingListBtn').addEventListener('click', () => {
+                renderShoppingListPanel();
+                document.getElementById('plannerGrid').classList.add('hidden');
+                document.getElementById('shoppingListPanel').classList.remove('hidden');
+                document.getElementById('tabShoppingListBtn').className = 'px-3 py-1 rounded-lg bg-[#492318] text-white text-xs font-bold cursor-pointer';
+                document.getElementById('tabWeekGridBtn').className = 'px-3 py-1 rounded-lg text-[#492318] dark:text-white text-xs font-bold cursor-pointer';
+            });
+            document.getElementById('shoppingListPanel').addEventListener('change', e => {
+                const cb = e.target.closest('[data-shop-key]');
+                if (!cb) return;
+                shoppingChecked[cb.dataset.shopKey] = cb.checked;
+                saveShoppingChecked();
+                renderShoppingListPanel();
+            });
+            document.getElementById('shoppingListPanel').addEventListener('click', e => {
+                if (e.target.closest('#copyShoppingListBtn')) {
+                    const items = buildAggregatedShoppingList();
+                    const lines = items.map(it => {
+                        const qty = it.qty !== null ? ` (${Math.round(it.qty * 100) / 100} ${it.unit})`.trim() : '';
+                        return `${shoppingChecked[it.key] ? '[x]' : '[ ]'} ${it.name}${qty}`;
+                    });
+                    const ta = document.createElement('textarea');
+                    ta.value = lines.join('\n');
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('Lista de compra copiada');
+                }
             });
             document.getElementById('plannerGrid').addEventListener('change', e => {
                 const sel = e.target.closest('[data-plan-day]');
@@ -1756,10 +2149,13 @@
             });
             document.getElementById('clearWeekBtn').addEventListener('click', () => {
                 weeklyPlanner = {};
+                shoppingChecked = {};
                 savePlanner();
+                saveShoppingChecked();
                 renderPlannerModal();
             });
 
+            // Añadir plato
             document.getElementById('openAddModalBtn').addEventListener('click', () => {
                 document.getElementById('addDishModal').classList.remove('hidden');
             });
@@ -1775,8 +2171,8 @@
                 const moment = document.getElementById('newDishMoment').value;
                 const time = parseInt(document.getElementById('newDishTime').value, 10) || 20;
                 const desc = document.getElementById('newDishDesc').value.trim();
-                const ingredients = document.getElementById('newDishIngs').value.split(',').map(s => s.trim()).filter(Boolean);
-                const steps = document.getElementById('newDishSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
+                const rawIngs = document.getElementById('newDishIngs').value.split(',').map(s => s.trim()).filter(Boolean);
+                const stepsObj = normalizeStepsArray(document.getElementById('newDishSteps').value.split('\n').map(s => s.trim()).filter(Boolean));
 
                 const newDish = {
                     id: 'custom_' + Date.now(),
@@ -1784,13 +2180,15 @@
                     name_en: name,
                     moment,
                     time,
+                    servings: 4,
                     isVegan: false,
+                    allergens: detectAllergensFromIngredients(rawIngs),
                     desc,
                     desc_en: desc,
-                    ingredients,
-                    ingredients_en: ingredients,
-                    steps,
-                    steps_en: steps
+                    rawIngredients: rawIngs,
+                    rawIngredients_en: rawIngs,
+                    stepsObj,
+                    stepsObj_en: stepsObj
                 };
 
                 fudyMeals.unshift(newDish);
