@@ -1,0 +1,1648 @@
+{
+  "version": "1.0",
+  "brand": "Füdy",
+  "recipes": [
+    {
+      "id": "f1",
+      "title": "Tostada de aguacate, tomate rallado y huevo poché",
+      "title_en": "Avocado, grated tomato and poached egg toast",
+      "moment": "desayuno",
+      "totalMinutes": 12,
+      "servings": 2,
+      "isNaturallyVegan": false,
+      "allergens": [
+        "gluten",
+        "egg"
+      ],
+      "description": "Pan de masa madre crujiente con tomate natural, aguacate cremoso y huevo poché.",
+      "description_en": "Crispy sourdough bread topped with fresh grated tomato, creamy avocado and poached egg.",
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "rebanadas",
+          "name": "pan de masa madre"
+        },
+        {
+          "quantity": 1,
+          "unit": "unidad",
+          "name": "aguacate maduro"
+        },
+        {
+          "quantity": 1,
+          "unit": "unidad",
+          "name": "tomate pera"
+        },
+        {
+          "quantity": 2,
+          "unit": "unidades",
+          "name": "huevos"
+        },
+        {
+          "quantity": 2,
+          "unit": "cdas",
+          "name": "aceite de oliva virgen extra"
+        },
+        {
+          "quantity": 1,
+          "unit": "pizca",
+          "name": "sal en escamas"
+        }
+      ],
+      "ingredients_en": [
+        {
+          "quantity": 2,
+          "unit": "slices",
+          "name": "sourdough bread"
+        },
+        {
+          "quantity": 1,
+          "unit": "whole",
+          "name": "ripe avocado"
+        },
+        {
+          "quantity": 1,
+          "unit": "whole",
+          "name": "plum tomato"
+        },
+        {
+          "quantity": 2,
+          "unit": "whole",
+          "name": "eggs"
+        },
+        {
+          "quantity": 2,
+          "unit": "tbsp",
+          "name": "extra virgin olive oil"
+        },
+        {
+          "quantity": 1,
+          "unit": "pinch",
+          "name": "flaky sea salt"
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Tuesta el pan hasta que quede dorado y crujiente.",
+          "minutes": 3
+        },
+        {
+          "order": 2,
+          "text": "Ralla el tomate y alíñalo con aceite de oliva y una pizca de sal."
+        },
+        {
+          "order": 3,
+          "text": "Cuece los huevos en agua caliente con un chorrito de vinagre durante 3 minutos.",
+          "minutes": 3
+        },
+        {
+          "order": 4,
+          "text": "Unta el tomate y el aguacate laminado sobre el pan y corona con el huevo poché."
+        }
+      ],
+      "steps_en": [
+        {
+          "order": 1,
+          "text": "Toast the sourdough slices until golden and crisp.",
+          "minutes": 3
+        },
+        {
+          "order": 2,
+          "text": "Grate the tomato and season with olive oil and a pinch of salt."
+        },
+        {
+          "order": 3,
+          "text": "Poach the eggs in simmering water with a splash of vinegar for 3 minutes.",
+          "minutes": 3
+        },
+        {
+          "order": 4,
+          "text": "Spread tomato and sliced avocado over toast and top with poached egg."
+        }
+      ],
+      "vudyAlt": {
+        "title": "Tostada de aguacate, tomate rallado y tofu revuelto con cúrcuma",
+        "title_en": "Avocado, grated tomato and turmeric scrambled tofu toast",
+        "totalMinutes": 12,
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "description": "Pan de masa madre crujiente con tomate natural, aguacate y revuelto cremoso de tofu especiado.",
+        "description_en": "Crispy sourdough bread with fresh tomato, avocado and creamy spiced tofu scramble.",
+        "ingredients": [
+          {
+            "quantity": 2,
+            "unit": "rebanadas",
+            "name": "pan de masa madre"
+          },
+          {
+            "quantity": 1,
+            "unit": "unidad",
+            "name": "aguacate maduro"
+          },
+          {
+            "quantity": 1,
+            "unit": "unidad",
+            "name": "tomate pera"
+          },
+          {
+            "quantity": 150,
+            "unit": "g",
+            "name": "tofu firme"
+          },
+          {
+            "quantity": 0.5,
+            "unit": "cdta",
+            "name": "cúrcuma"
+          },
+          {
+            "quantity": 2,
+            "unit": "cdas",
+            "name": "aceite de oliva virgen extra"
+          }
+        ],
+        "ingredients_en": [
+          {
+            "quantity": 2,
+            "unit": "slices",
+            "name": "sourdough bread"
+          },
+          {
+            "quantity": 1,
+            "unit": "whole",
+            "name": "ripe avocado"
+          },
+          {
+            "quantity": 1,
+            "unit": "whole",
+            "name": "plum tomato"
+          },
+          {
+            "quantity": 150,
+            "unit": "g",
+            "name": "firm tofu"
+          },
+          {
+            "quantity": 0.5,
+            "unit": "tsp",
+            "name": "turmeric"
+          },
+          {
+            "quantity": 2,
+            "unit": "tbsp",
+            "name": "extra virgin olive oil"
+          }
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "text": "Tuesta las rebanadas de pan.",
+            "minutes": 3
+          },
+          {
+            "order": 2,
+            "text": "Desmenuza el tofu en una sartén con aceite, cúrcuma y sal kala namak durante 4 minutos.",
+            "minutes": 4
+          },
+          {
+            "order": 3,
+            "text": "Unta el tomate rallado sobre el pan, añade el aguacate laminado y sirve el revuelto encima."
+          }
+        ],
+        "steps_en": [
+          {
+            "order": 1,
+            "text": "Toast the bread slices.",
+            "minutes": 3
+          },
+          {
+            "order": 2,
+            "text": "Crumble tofu in a skillet with olive oil, turmeric and kala namak salt for 4 minutes.",
+            "minutes": 4
+          },
+          {
+            "order": 3,
+            "text": "Spread grated tomato on toast, layer sliced avocado and top with tofu scramble."
+          }
+        ]
+      }
+    },
+    {
+      "id": "f2",
+      "title": "Porridge templado de avena, manzana asada y canela",
+      "title_en": "Warm oat porridge with roasted apple and cinnamon",
+      "moment": "desayuno",
+      "totalMinutes": 15,
+      "servings": 1,
+      "isNaturallyVegan": true,
+      "allergens": [
+        "gluten",
+        "nuts"
+      ],
+      "description": "Gachas cremosas de copos de avena con dados de manzana caramelizada y toque de canela.",
+      "description_en": "Creamy rolled oat porridge topped with caramelized apple cubes and cinnamon.",
+      "ingredients": [
+        {
+          "quantity": 60,
+          "unit": "g",
+          "name": "copos de avena"
+        },
+        {
+          "quantity": 250,
+          "unit": "ml",
+          "name": "bebida vegetal"
+        },
+        {
+          "quantity": 1,
+          "unit": "unidad",
+          "name": "manzana reineta"
+        },
+        {
+          "quantity": 1,
+          "unit": "cdta",
+          "name": "canela"
+        },
+        {
+          "quantity": 25,
+          "unit": "g",
+          "name": "nueces"
+        }
+      ],
+      "ingredients_en": [
+        {
+          "quantity": 60,
+          "unit": "g",
+          "name": "rolled oats"
+        },
+        {
+          "quantity": 250,
+          "unit": "ml",
+          "name": "plant milk"
+        },
+        {
+          "quantity": 1,
+          "unit": "whole",
+          "name": "apple"
+        },
+        {
+          "quantity": 1,
+          "unit": "tsp",
+          "name": "cinnamon"
+        },
+        {
+          "quantity": 25,
+          "unit": "g",
+          "name": "walnuts"
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Cuece los copos de avena con la bebida elegida a fuego suave durante 8 minutos removiendo.",
+          "minutes": 8
+        },
+        {
+          "order": 2,
+          "text": "Saltea la manzana cortada en dados con canela en una sartén durante 5 minutos.",
+          "minutes": 5
+        },
+        {
+          "order": 3,
+          "text": "Sirve la avena en un bol y corona con la manzana templada y las nueces troceadas."
+        }
+      ],
+      "steps_en": [
+        {
+          "order": 1,
+          "text": "Simmer oats with milk over low heat for 8 minutes while stirring.",
+          "minutes": 8
+        },
+        {
+          "order": 2,
+          "text": "Sauté diced apple with cinnamon in a skillet for 5 minutes.",
+          "minutes": 5
+        },
+        {
+          "order": 3,
+          "text": "Serve porridge in a bowl topped with warm apples and chopped walnuts."
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "title": "Lentejas estofadas de la abuela con verduras y chorizo",
+      "title_en": "Traditional stewed lentils with vegetables and chorizo",
+      "moment": "comida",
+      "totalMinutes": 45,
+      "servings": 4,
+      "isNaturallyVegan": false,
+      "allergens": [],
+      "description": "Guiso casero de lenteja pardina con zanahoria, patata, sofrito de pimentón y chorizo.",
+      "description_en": "Homestyle brown lentil stew simmered with carrot, potato, paprika sofrito and chorizo.",
+      "ingredients": [
+        {
+          "quantity": 300,
+          "unit": "g",
+          "name": "lenteja pardina"
+        },
+        {
+          "quantity": 2,
+          "unit": "unidades",
+          "name": "zanahorias"
+        },
+        {
+          "quantity": 1,
+          "unit": "unidad",
+          "name": "patata mediana"
+        },
+        {
+          "quantity": 1,
+          "unit": "unidad",
+          "name": "cebolla"
+        },
+        {
+          "quantity": 2,
+          "unit": "dientes",
+          "name": "ajo"
+        },
+        {
+          "quantity": 100,
+          "unit": "g",
+          "name": "chorizo dulce"
+        },
+        {
+          "quantity": 1,
+          "unit": "cdta",
+          "name": "pimentón de la Vera"
+        }
+      ],
+      "ingredients_en": [
+        {
+          "quantity": 300,
+          "unit": "g",
+          "name": "brown lentils"
+        },
+        {
+          "quantity": 2,
+          "unit": "whole",
+          "name": "carrots"
+        },
+        {
+          "quantity": 1,
+          "unit": "whole",
+          "name": "medium potato"
+        },
+        {
+          "quantity": 1,
+          "unit": "whole",
+          "name": "onion"
+        },
+        {
+          "quantity": 2,
+          "unit": "cloves",
+          "name": "garlic"
+        },
+        {
+          "quantity": 100,
+          "unit": "g",
+          "name": "Spanish chorizo"
+        },
+        {
+          "quantity": 1,
+          "unit": "tsp",
+          "name": "smoked paprika"
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Sofríe la cebolla y el ajo picados en una cazuela con aceite de oliva.",
+          "minutes": 6
+        },
+        {
+          "order": 2,
+          "text": "Añade la zanahoria en rodajas, la patata chascada y el chorizo."
+        },
+        {
+          "order": 3,
+          "text": "Incorpora el pimentón, remueve rápido y cubre con las lentejas y agua fría."
+        },
+        {
+          "order": 4,
+          "text": "Cuece a fuego medio-bajo durante 35 minutos hasta que estén tiernas.",
+          "minutes": 35
+        }
+      ],
+      "steps_en": [
+        {
+          "order": 1,
+          "text": "Sauté chopped onion and garlic in a pot with olive oil.",
+          "minutes": 6
+        },
+        {
+          "order": 2,
+          "text": "Add sliced carrots, diced potato and chorizo."
+        },
+        {
+          "order": 3,
+          "text": "Stir in smoked paprika, add lentils and cover with cold water."
+        },
+        {
+          "order": 4,
+          "text": "Simmer over medium-low heat for 35 minutes until tender.",
+          "minutes": 35
+        }
+      ],
+      "vudyAlt": {
+        "title": "Lentejas estofadas con verduras asadas y pimentón ahumado",
+        "title_en": "Smoky vegetable and lentil stew",
+        "totalMinutes": 45,
+        "allergens": [],
+        "description": "Guiso tradicional de lenteja pardina con calabaza, zanahoria, patata y aroma de pimentón de la Vera.",
+        "description_en": "Traditional brown lentil stew with pumpkin, carrot, potato and smoked paprika.",
+        "ingredients": [
+          {
+            "quantity": 300,
+            "unit": "g",
+            "name": "lenteja pardina"
+          },
+          {
+            "quantity": 2,
+            "unit": "unidades",
+            "name": "zanahorias"
+          },
+          {
+            "quantity": 150,
+            "unit": "g",
+            "name": "calabaza"
+          },
+          {
+            "quantity": 1,
+            "unit": "unidad",
+            "name": "patata mediana"
+          },
+          {
+            "quantity": 1,
+            "unit": "unidad",
+            "name": "cebolla"
+          },
+          {
+            "quantity": 1,
+            "unit": "cdta",
+            "name": "pimentón de la Vera"
+          }
+        ],
+        "ingredients_en": [
+          {
+            "quantity": 300,
+            "unit": "g",
+            "name": "brown lentils"
+          },
+          {
+            "quantity": 2,
+            "unit": "whole",
+            "name": "carrots"
+          },
+          {
+            "quantity": 150,
+            "unit": "g",
+            "name": "pumpkin"
+          },
+          {
+            "quantity": 1,
+            "unit": "whole",
+            "name": "medium potato"
+          },
+          {
+            "quantity": 1,
+            "unit": "whole",
+            "name": "onion"
+          },
+          {
+            "quantity": 1,
+            "unit": "tsp",
+            "name": "smoked paprika"
+          }
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "text": "Prepara un sofrito con cebolla, ajo y pimentón de la Vera.",
+            "minutes": 6
+          },
+          {
+            "order": 2,
+            "text": "Incorpora zanahoria, calabaza y patata en dados junto con las lentejas."
+          },
+          {
+            "order": 3,
+            "text": "Cubre con caldo de verduras y cocina 35 minutos a fuego suave con laurel.",
+            "minutes": 35
+          }
+        ],
+        "steps_en": [
+          {
+            "order": 1,
+            "text": "Make a sofrito with onion, garlic and smoked paprika.",
+            "minutes": 6
+          },
+          {
+            "order": 2,
+            "text": "Add diced carrot, pumpkin, potato and lentils."
+          },
+          {
+            "order": 3,
+            "text": "Cover with vegetable broth and simmer for 35 minutes with bay leaf.",
+            "minutes": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "f4",
+      "title": "Pollo al limón y romero con patatas panadera",
+      "title_en": "Lemon rosemary chicken with baker-style potatoes",
+      "moment": "comida",
+      "totalMinutes": 40,
+      "servings": 4,
+      "isNaturallyVegan": false,
+      "allergens": [],
+      "description": "Contramuslos jugosos dorados al horno con zumo de limón, ajo, romero y patatas tiernas.",
+      "description_en": "Juicy roasted chicken thighs with lemon juice, garlic, rosemary and tender sliced potatoes.",
+      "ingredients": [
+        {
+          "quantity": 4,
+          "unit": "unidades",
+          "name": "contramuslos de pollo"
+        },
+        {
+          "quantity": 3,
+          "unit": "unidades",
+          "name": "patatas medianas"
+        },
+        {
+          "quantity": 1,
+          "unit": "unidad",
+          "name": "cebolla"
+        },
+        {
+          "quantity": 1,
+          "unit": "unidad",
+          "name": "limón"
+        },
+        {
+          "quantity": 2,
+          "unit": "ramas",
+          "name": "romero fresco"
+        },
+        {
+          "quantity": 3,
+          "unit": "dientes",
+          "name": "ajo"
+        }
+      ],
+      "ingredients_en": [
+        {
+          "quantity": 4,
+          "unit": "whole",
+          "name": "chicken thighs"
+        },
+        {
+          "quantity": 3,
+          "unit": "whole",
+          "name": "medium potatoes"
+        },
+        {
+          "quantity": 1,
+          "unit": "whole",
+          "name": "onion"
+        },
+        {
+          "quantity": 1,
+          "unit": "whole",
+          "name": "lemon"
+        },
+        {
+          "quantity": 2,
+          "unit": "sprigs",
+          "name": "fresh rosemary"
+        },
+        {
+          "quantity": 3,
+          "unit": "cloves",
+          "name": "garlic"
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Corta las patatas y la cebolla en rodajas finas y colócalas en una fuente de horno."
+        },
+        {
+          "order": 2,
+          "text": "Coloca encima el pollo salpimentado con los ajos machacados y el romero."
+        },
+        {
+          "order": 3,
+          "text": "Riega con el zumo de limón y aceite de oliva y hornea a 200 °C durante 35 minutos.",
+          "minutes": 35
+        }
+      ],
+      "steps_en": [
+        {
+          "order": 1,
+          "text": "Slice potatoes and onion thinly and layer in a baking dish."
+        },
+        {
+          "order": 2,
+          "text": "Place seasoned chicken thighs on top with crushed garlic and rosemary."
+        },
+        {
+          "order": 3,
+          "text": "Drizzle with lemon juice and olive oil and roast at 200°C for 35 minutes.",
+          "minutes": 35
+        }
+      ],
+      "vudyAlt": {
+        "title": "Coliflor asada al limón y romero con patatas panadera",
+        "title_en": "Lemon rosemary roasted cauliflower with baker-style potatoes",
+        "totalMinutes": 35,
+        "allergens": [],
+        "description": "Floretes de coliflor dorados al horno con aliño cítrico de romero sobre cama de patatas.",
+        "description_en": "Golden roasted cauliflower florets with citrus rosemary glaze over sliced potatoes.",
+        "ingredients": [
+          {
+            "quantity": 1,
+            "unit": "unidad",
+            "name": "coliflor mediana"
+          },
+          {
+            "quantity": 3,
+            "unit": "unidades",
+            "name": "patatas medianas"
+          },
+          {
+            "quantity": 1,
+            "unit": "unidad",
+            "name": "cebolla"
+          },
+          {
+            "quantity": 1,
+            "unit": "unidad",
+            "name": "limón"
+          },
+          {
+            "quantity": 2,
+            "unit": "ramas",
+            "name": "romero fresco"
+          }
+        ],
+        "ingredients_en": [
+          {
+            "quantity": 1,
+            "unit": "whole",
+            "name": "medium cauliflower"
+          },
+          {
+            "quantity": 3,
+            "unit": "whole",
+            "name": "medium potatoes"
+          },
+          {
+            "quantity": 1,
+            "unit": "whole",
+            "name": "onion"
+          },
+          {
+            "quantity": 1,
+            "unit": "whole",
+            "name": "lemon"
+          },
+          {
+            "quantity": 2,
+            "unit": "sprigs",
+            "name": "fresh rosemary"
+          }
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "text": "Dispón las patatas y cebolla laminadas en la bandeja del horno."
+          },
+          {
+            "order": 2,
+            "text": "Añade los floretes de coliflor pincelados con limón, ajo, romero y aceite."
+          },
+          {
+            "order": 3,
+            "text": "Hornea 30 minutos a 200 °C hasta que los bordes queden tostados.",
+            "minutes": 30
+          }
+        ],
+        "steps_en": [
+          {
+            "order": 1,
+            "text": "Layer sliced potatoes and onion on a baking tray."
+          },
+          {
+            "order": 2,
+            "text": "Top with cauliflower florets brushed with lemon, garlic, rosemary and olive oil."
+          },
+          {
+            "order": 3,
+            "text": "Roast for 30 minutes at 200°C until edges are golden.",
+            "minutes": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "f5",
+      "title": "Yogur griego con miel, frutos rojos y semillas",
+      "title_en": "Greek yogurt with honey, berries and seeds",
+      "moment": "merienda",
+      "totalMinutes": 5,
+      "servings": 1,
+      "isNaturallyVegan": false,
+      "allergens": [
+        "dairy"
+      ],
+      "description": "Bol fresco y ligero de yogur cremoso con arándanos, frambuesas y mix crujiente de semillas.",
+      "description_en": "Fresh and light creamy yogurt bowl with blueberries, raspberries and crunchy seeds.",
+      "ingredients": [
+        {
+          "quantity": 200,
+          "unit": "g",
+          "name": "yogur griego natural"
+        },
+        {
+          "quantity": 80,
+          "unit": "g",
+          "name": "frutos rojos variados"
+        },
+        {
+          "quantity": 1,
+          "unit": "cdta",
+          "name": "miel"
+        },
+        {
+          "quantity": 1,
+          "unit": "cda",
+          "name": "semillas de calabaza y chía"
+        }
+      ],
+      "ingredients_en": [
+        {
+          "quantity": 200,
+          "unit": "g",
+          "name": "plain Greek yogurt"
+        },
+        {
+          "quantity": 80,
+          "unit": "g",
+          "name": "mixed berries"
+        },
+        {
+          "quantity": 1,
+          "unit": "tsp",
+          "name": "honey"
+        },
+        {
+          "quantity": 1,
+          "unit": "tbsp",
+          "name": "pumpkin and chia seeds"
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Sirve el yogur bien frío en un cuenco."
+        },
+        {
+          "order": 2,
+          "text": "Lava los frutos rojos y repártelos por encima."
+        },
+        {
+          "order": 3,
+          "text": "Termina con un hilo de miel y las semillas."
+        }
+      ],
+      "steps_en": [
+        {
+          "order": 1,
+          "text": "Spoon chilled yogurt into a bowl."
+        },
+        {
+          "order": 2,
+          "text": "Wash berries and arrange on top."
+        },
+        {
+          "order": 3,
+          "text": "Finish with a drizzle of honey and mixed seeds."
+        }
+      ],
+      "vudyAlt": {
+        "title": "Yogur de coco con sirope de arce, frutos rojos y semillas",
+        "title_en": "Coconut yogurt with maple syrup, berries and seeds",
+        "totalMinutes": 5,
+        "allergens": [],
+        "description": "Bol vegetal cremoso de yogur de coco con frutos rojos frescos y semillas tostadas.",
+        "description_en": "Creamy plant-based coconut yogurt bowl with fresh berries and toasted seeds.",
+        "ingredients": [
+          {
+            "quantity": 200,
+            "unit": "g",
+            "name": "yogur vegetal de coco"
+          },
+          {
+            "quantity": 80,
+            "unit": "g",
+            "name": "frutos rojos variados"
+          },
+          {
+            "quantity": 1,
+            "unit": "cdta",
+            "name": "sirope de arce"
+          },
+          {
+            "quantity": 1,
+            "unit": "cda",
+            "name": "semillas de calabaza y chía"
+          }
+        ],
+        "ingredients_en": [
+          {
+            "quantity": 200,
+            "unit": "g",
+            "name": "coconut yogurt"
+          },
+          {
+            "quantity": 80,
+            "unit": "g",
+            "name": "mixed berries"
+          },
+          {
+            "quantity": 1,
+            "unit": "tsp",
+            "name": "maple syrup"
+          },
+          {
+            "quantity": 1,
+            "unit": "tbsp",
+            "name": "pumpkin and chia seeds"
+          }
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "text": "Coloca el yogur vegetal frío en un bol."
+          },
+          {
+            "order": 2,
+            "text": "Añade los frutos rojos frescos y las semillas."
+          },
+          {
+            "order": 3,
+            "text": "Endulza ligeramente con sirope de arce."
+          }
+        ],
+        "steps_en": [
+          {
+            "order": 1,
+            "text": "Place chilled coconut yogurt in a bowl."
+          },
+          {
+            "order": 2,
+            "text": "Top with fresh berries and seeds."
+          },
+          {
+            "order": 3,
+            "text": "Lightly drizzle with maple syrup."
+          }
+        ]
+      }
+    },
+    {
+      "id": "f6",
+      "title": "Tortilla española jugosa con cebolla caramelizada",
+      "title_en": "Juicy Spanish potato omelette with caramelized onion",
+      "moment": "cena",
+      "totalMinutes": 30,
+      "servings": 4,
+      "isNaturallyVegan": false,
+      "allergens": [
+        "egg"
+      ],
+      "description": "Clásica tortilla de patatas pochadas a fuego lento con cebolla dulce e interior jugoso.",
+      "description_en": "Classic slow-cooked potato omelette with sweet onion and a tender, juicy center.",
+      "ingredients": [
+        {
+          "quantity": 4,
+          "unit": "unidades",
+          "name": "patatas medianas"
+        },
+        {
+          "quantity": 1,
+          "unit": "unidad",
+          "name": "cebolla grande"
+        },
+        {
+          "quantity": 5,
+          "unit": "unidades",
+          "name": "huevos camperos"
+        },
+        {
+          "quantity": 150,
+          "unit": "ml",
+          "name": "aceite de oliva virgen extra"
+        }
+      ],
+      "ingredients_en": [
+        {
+          "quantity": 4,
+          "unit": "whole",
+          "name": "medium potatoes"
+        },
+        {
+          "quantity": 1,
+          "unit": "whole",
+          "name": "large onion"
+        },
+        {
+          "quantity": 5,
+          "unit": "whole",
+          "name": "free-range eggs"
+        },
+        {
+          "quantity": 150,
+          "unit": "ml",
+          "name": "extra virgin olive oil"
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pela y lamina las patatas finas junto con la cebolla en juliana."
+        },
+        {
+          "order": 2,
+          "text": "Confita en abundante aceite de oliva a fuego medio-suave durante 20 minutos.",
+          "minutes": 20
+        },
+        {
+          "order": 3,
+          "text": "Escurre bien, mezcla con los huevos batidos con sal y deja reposar 5 minutos.",
+          "minutes": 5
+        },
+        {
+          "order": 4,
+          "text": "Cuaja en sartén caliente 2 minutos por cada lado.",
+          "minutes": 4
+        }
+      ],
+      "steps_en": [
+        {
+          "order": 1,
+          "text": "Peel and thinly slice potatoes along with julienned onion."
+        },
+        {
+          "order": 2,
+          "text": "Confit gently in olive oil over medium-low heat for 20 minutes.",
+          "minutes": 20
+        },
+        {
+          "order": 3,
+          "text": "Drain well, fold into beaten salted eggs and rest for 5 minutes.",
+          "minutes": 5
+        },
+        {
+          "order": 4,
+          "text": "Cook in a hot skillet for 2 minutes per side.",
+          "minutes": 4
+        }
+      ],
+      "vudyAlt": {
+        "title": "Tortilla jugosa de patata y cebolla con harina de garbanzo",
+        "title_en": "Plant-based Spanish potato omelette with chickpea flour",
+        "totalMinutes": 30,
+        "allergens": [],
+        "description": "Versión 100% vegetal de la tortilla de patatas clásica con textura tierna y dorada.",
+        "description_en": "100% plant-based version of classic Spanish omelette with tender golden texture.",
+        "ingredients": [
+          {
+            "quantity": 4,
+            "unit": "unidades",
+            "name": "patatas medianas"
+          },
+          {
+            "quantity": 1,
+            "unit": "unidad",
+            "name": "cebolla grande"
+          },
+          {
+            "quantity": 120,
+            "unit": "g",
+            "name": "harina de garbanzo"
+          },
+          {
+            "quantity": 240,
+            "unit": "ml",
+            "name": "agua"
+          }
+        ],
+        "ingredients_en": [
+          {
+            "quantity": 4,
+            "unit": "whole",
+            "name": "medium potatoes"
+          },
+          {
+            "quantity": 1,
+            "unit": "whole",
+            "name": "large onion"
+          },
+          {
+            "quantity": 120,
+            "unit": "g",
+            "name": "chickpea flour"
+          },
+          {
+            "quantity": 240,
+            "unit": "ml",
+            "name": "water"
+          }
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "text": "Pocha las patatas y la cebolla en aceite de oliva hasta que estén blandas.",
+            "minutes": 18
+          },
+          {
+            "order": 2,
+            "text": "Bate la harina de garbanzo con el agua y una pizca de sal kala namak."
+          },
+          {
+            "order": 3,
+            "text": "Mezcla con la patata escurrida y cuaja en sartén antiadherente 4 minutos por cada cara.",
+            "minutes": 8
+          }
+        ],
+        "steps_en": [
+          {
+            "order": 1,
+            "text": "Cook sliced potatoes and onion in olive oil until tender.",
+            "minutes": 18
+          },
+          {
+            "order": 2,
+            "text": "Whisk chickpea flour with water and kala namak salt."
+          },
+          {
+            "order": 3,
+            "text": "Combine with drained potatoes and cook in a non-stick pan 4 minutes per side.",
+            "minutes": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "f7",
+      "title": "Crema suave de calabacín y puerro con picatostes",
+      "title_en": "Velvety zucchini and leek soup with croutons",
+      "moment": "cena",
+      "totalMinutes": 25,
+      "servings": 4,
+      "isNaturallyVegan": true,
+      "allergens": [
+        "gluten"
+      ],
+      "description": "Crema reconfortante y ligera de verduras frescas con un toque de nuez moscada y pan tostado.",
+      "description_en": "Comforting light green vegetable velouté with nutmeg and crunchy croutons.",
+      "ingredients": [
+        {
+          "quantity": 3,
+          "unit": "unidades",
+          "name": "calabacines medianos"
+        },
+        {
+          "quantity": 2,
+          "unit": "unidades",
+          "name": "puerros"
+        },
+        {
+          "quantity": 1,
+          "unit": "unidad",
+          "name": "patata pequeña"
+        },
+        {
+          "quantity": 600,
+          "unit": "ml",
+          "name": "caldo de verduras"
+        },
+        {
+          "quantity": 60,
+          "unit": "g",
+          "name": "pan tostado en dados"
+        }
+      ],
+      "ingredients_en": [
+        {
+          "quantity": 3,
+          "unit": "whole",
+          "name": "medium zucchinis"
+        },
+        {
+          "quantity": 2,
+          "unit": "whole",
+          "name": "leeks"
+        },
+        {
+          "quantity": 1,
+          "unit": "whole",
+          "name": "small potato"
+        },
+        {
+          "quantity": 600,
+          "unit": "ml",
+          "name": "vegetable broth"
+        },
+        {
+          "quantity": 60,
+          "unit": "g",
+          "name": "diced toasted bread"
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Rehoga la parte blanca del puerro picada en una olla con aceite de oliva.",
+          "minutes": 5
+        },
+        {
+          "order": 2,
+          "text": "Añade el calabacín y la patata troceados y cubre con el caldo."
+        },
+        {
+          "order": 3,
+          "text": "Cuece 18 minutos, tritura hasta lograr textura fina y sirve con picatostes.",
+          "minutes": 18
+        }
+      ],
+      "steps_en": [
+        {
+          "order": 1,
+          "text": "Sauté sliced white leek parts in a pot with olive oil.",
+          "minutes": 5
+        },
+        {
+          "order": 2,
+          "text": "Add chopped zucchini and potato and cover with broth."
+        },
+        {
+          "order": 3,
+          "text": "Simmer for 18 minutes, blend until velvety smooth and top with croutons.",
+          "minutes": 18
+        }
+      ]
+    },
+    {
+      "id": "f8",
+      "title": "Hummus casero de garbanzos con crudités y pan de pita",
+      "title_en": "Homemade chickpea hummus with crudités and pita bread",
+      "moment": "picoteo",
+      "totalMinutes": 10,
+      "servings": 4,
+      "isNaturallyVegan": true,
+      "allergens": [
+        "sesame",
+        "gluten"
+      ],
+      "description": "Crema untuosa de garbanzos con tahini, limón y pimentón dulce acompañada de bastones crujientes.",
+      "description_en": "Smooth chickpea dip with tahini, lemon and sweet paprika served with crisp vegetable sticks.",
+      "ingredients": [
+        {
+          "quantity": 400,
+          "unit": "g",
+          "name": "garbanzos cocidos"
+        },
+        {
+          "quantity": 2,
+          "unit": "cdas",
+          "name": "tahini"
+        },
+        {
+          "quantity": 0.5,
+          "unit": "unidad",
+          "name": "limón"
+        },
+        {
+          "quantity": 2,
+          "unit": "unidades",
+          "name": "zanahorias"
+        },
+        {
+          "quantity": 2,
+          "unit": "unidades",
+          "name": "pan de pita"
+        }
+      ],
+      "ingredients_en": [
+        {
+          "quantity": 400,
+          "unit": "g",
+          "name": "cooked chickpeas"
+        },
+        {
+          "quantity": 2,
+          "unit": "tbsp",
+          "name": "tahini"
+        },
+        {
+          "quantity": 0.5,
+          "unit": "whole",
+          "name": "lemon"
+        },
+        {
+          "quantity": 2,
+          "unit": "whole",
+          "name": "carrots"
+        },
+        {
+          "quantity": 2,
+          "unit": "whole",
+          "name": "pita breads"
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Tritura los garbanzos lavados con tahini, limón, ajo, sal y un chorrito de agua fría.",
+          "minutes": 3
+        },
+        {
+          "order": 2,
+          "text": "Emplata haciendo un surco, añade aceite de oliva y pimentón dulce."
+        },
+        {
+          "order": 3,
+          "text": "Acompaña con bastones de zanahoria, pepino y triángulos de pita templados."
+        }
+      ],
+      "steps_en": [
+        {
+          "order": 1,
+          "text": "Blend rinsed chickpeas with tahini, lemon juice, garlic, salt and cold water.",
+          "minutes": 3
+        },
+        {
+          "order": 2,
+          "text": "Plate with a swirl, drizzle with olive oil and dust with paprika."
+        },
+        {
+          "order": 3,
+          "text": "Serve with carrot and cucumber sticks plus warm pita triangles."
+        }
+      ]
+    },
+    {
+      "id": "f9",
+      "title": "Gildas clásicas de anchoa, aceituna y piparra",
+      "title_en": "Classic Basque Gilda skewers with anchovy, olive and guindilla pepper",
+      "moment": "picoteo",
+      "totalMinutes": 8,
+      "servings": 4,
+      "isNaturallyVegan": false,
+      "allergens": [
+        "fish"
+      ],
+      "description": "Banderilla tradicional del norte con equilibrio perfecto entre salado, ácido y un punto picante.",
+      "description_en": "Traditional Basque pintxo balancing savory anchovy, briny olive and tangy pickled pepper.",
+      "ingredients": [
+        {
+          "quantity": 12,
+          "unit": "unidades",
+          "name": "aceitunas manzanilla sin hueso"
+        },
+        {
+          "quantity": 12,
+          "unit": "filetes",
+          "name": "anchoa en aceite"
+        },
+        {
+          "quantity": 12,
+          "unit": "unidades",
+          "name": "piparras en vinagre"
+        },
+        {
+          "quantity": 2,
+          "unit": "cdas",
+          "name": "aceite de oliva virgen extra"
+        }
+      ],
+      "ingredients_en": [
+        {
+          "quantity": 12,
+          "unit": "whole",
+          "name": "pitted green olives"
+        },
+        {
+          "quantity": 12,
+          "unit": "fillets",
+          "name": "anchovy in oil"
+        },
+        {
+          "quantity": 12,
+          "unit": "whole",
+          "name": "pickled guindilla peppers"
+        },
+        {
+          "quantity": 2,
+          "unit": "tbsp",
+          "name": "extra virgin olive oil"
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Ensarta en cada palillo una aceituna, dos trozos de piparra y un filete de anchoa doblado."
+        },
+        {
+          "order": 2,
+          "text": "Coloca las banderillas en una fuente y riega con un hilo de buen aceite de oliva."
+        }
+      ],
+      "steps_en": [
+        {
+          "order": 1,
+          "text": "Thread an olive, two pieces of pickled pepper and a folded anchovy fillet onto each skewer."
+        },
+        {
+          "order": 2,
+          "text": "Arrange on a platter and drizzle with extra virgin olive oil."
+        }
+      ],
+      "vudyAlt": {
+        "title": "Gildas vegetales de tomate seco, aceituna y piparra",
+        "title_en": "Plant-based Gildas with sun-dried tomato, olive and guindilla pepper",
+        "totalMinutes": 8,
+        "allergens": [],
+        "description": "Banderilla aperitiva con tomate seco hidratado en aceite, aceituna verde y piparra vasca.",
+        "description_en": "Savory appetizer skewer with oil-cured sun-dried tomato, green olive and Basque pepper.",
+        "ingredients": [
+          {
+            "quantity": 12,
+            "unit": "unidades",
+            "name": "aceitunas manzanilla sin hueso"
+          },
+          {
+            "quantity": 12,
+            "unit": "mitades",
+            "name": "tomate seco en aceite"
+          },
+          {
+            "quantity": 12,
+            "unit": "unidades",
+            "name": "piparras en vinagre"
+          },
+          {
+            "quantity": 2,
+            "unit": "cdas",
+            "name": "aceite de oliva virgen extra"
+          }
+        ],
+        "ingredients_en": [
+          {
+            "quantity": 12,
+            "unit": "whole",
+            "name": "pitted green olives"
+          },
+          {
+            "quantity": 12,
+            "unit": "halves",
+            "name": "sun-dried tomato in oil"
+          },
+          {
+            "quantity": 12,
+            "unit": "whole",
+            "name": "pickled guindilla peppers"
+          },
+          {
+            "quantity": 2,
+            "unit": "tbsp",
+            "name": "extra virgin olive oil"
+          }
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "text": "Inserta en cada palillo una aceituna, la piparra troceada y el tomate seco doblado."
+          },
+          {
+            "order": 2,
+            "text": "Sirve frío con un chorrito de aceite de oliva virgen extra."
+          }
+        ],
+        "steps_en": [
+          {
+            "order": 1,
+            "text": "Skewer an olive, sliced pickled pepper and folded sun-dried tomato."
+          },
+          {
+            "order": 2,
+            "text": "Serve chilled drizzled with extra virgin olive oil."
+          }
+        ]
+      }
+    },
+    {
+      "id": "f10",
+      "title": "Arroz con leche cremoso aromatizado con limón y canela",
+      "title_en": "Creamy rice pudding infused with lemon zest and cinnamon",
+      "moment": "postre",
+      "totalMinutes": 40,
+      "servings": 4,
+      "isNaturallyVegan": false,
+      "allergens": [
+        "dairy"
+      ],
+      "description": "Postre tradicional cocido lentamente hasta lograr una textura melosa con perfume cítrico.",
+      "description_en": "Traditional slow-simmered velvety rice pudding scented with lemon peel and cinnamon.",
+      "ingredients": [
+        {
+          "quantity": 100,
+          "unit": "g",
+          "name": "arroz bomba"
+        },
+        {
+          "quantity": 1000,
+          "unit": "ml",
+          "name": "leche entera"
+        },
+        {
+          "quantity": 80,
+          "unit": "g",
+          "name": "azúcar"
+        },
+        {
+          "quantity": 1,
+          "unit": "rama",
+          "name": "canela"
+        },
+        {
+          "quantity": 0.5,
+          "unit": "unidad",
+          "name": "limón"
+        }
+      ],
+      "ingredients_en": [
+        {
+          "quantity": 100,
+          "unit": "g",
+          "name": "short-grain rice"
+        },
+        {
+          "quantity": 1000,
+          "unit": "ml",
+          "name": "whole milk"
+        },
+        {
+          "quantity": 80,
+          "unit": "g",
+          "name": "sugar"
+        },
+        {
+          "quantity": 1,
+          "unit": "stick",
+          "name": "cinnamon"
+        },
+        {
+          "quantity": 0.5,
+          "unit": "whole",
+          "name": "lemon"
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Calienta la leche con la rama de canela y la piel de limón sin parte blanca."
+        },
+        {
+          "order": 2,
+          "text": "Añade el arroz y cocina a fuego muy suave durante 35 minutos removiendo con frecuencia.",
+          "minutes": 35
+        },
+        {
+          "order": 3,
+          "text": "Incorpora el azúcar los últimos 5 minutos, retira los aromáticos y espolvorea canela al servir.",
+          "minutes": 5
+        }
+      ],
+      "steps_en": [
+        {
+          "order": 1,
+          "text": "Heat milk with cinnamon stick and lemon peel."
+        },
+        {
+          "order": 2,
+          "text": "Stir in rice and simmer very gently for 35 minutes, stirring often.",
+          "minutes": 35
+        },
+        {
+          "order": 3,
+          "text": "Add sugar during the last 5 minutes, remove aromatics and dust with ground cinnamon.",
+          "minutes": 5
+        }
+      ],
+      "vudyAlt": {
+        "title": "Arroz con leche de coco y avena con limón y canela",
+        "title_en": "Coconut and oat milk rice pudding with lemon and cinnamon",
+        "totalMinutes": 40,
+        "allergens": [
+          "gluten"
+        ],
+        "description": "Versión 100% vegetal ultra cremosa de arroz con leche con perfume de canela y limón.",
+        "description_en": "Ultra-creamy 100% plant-based rice pudding infused with cinnamon and lemon.",
+        "ingredients": [
+          {
+            "quantity": 100,
+            "unit": "g",
+            "name": "arroz bomba"
+          },
+          {
+            "quantity": 600,
+            "unit": "ml",
+            "name": "bebida de avena"
+          },
+          {
+            "quantity": 400,
+            "unit": "ml",
+            "name": "leche de coco"
+          },
+          {
+            "quantity": 75,
+            "unit": "g",
+            "name": "azúcar panela"
+          },
+          {
+            "quantity": 1,
+            "unit": "rama",
+            "name": "canela"
+          }
+        ],
+        "ingredients_en": [
+          {
+            "quantity": 100,
+            "unit": "g",
+            "name": "short-grain rice"
+          },
+          {
+            "quantity": 600,
+            "unit": "ml",
+            "name": "oat milk"
+          },
+          {
+            "quantity": 400,
+            "unit": "ml",
+            "name": "coconut milk"
+          },
+          {
+            "quantity": 75,
+            "unit": "g",
+            "name": "panela sugar"
+          },
+          {
+            "quantity": 1,
+            "unit": "stick",
+            "name": "cinnamon"
+          }
+        ],
+        "steps": [
+          {
+            "order": 1,
+            "text": "Cuece el arroz en la mezcla de bebidas vegetales con la canela y la piel de limón 35 minutos.",
+            "minutes": 35
+          },
+          {
+            "order": 2,
+            "text": "Añade el azúcar al final, remueve hasta integrar y deja templar antes de espolvorear canela.",
+            "minutes": 5
+          }
+        ],
+        "steps_en": [
+          {
+            "order": 1,
+            "text": "Simmer rice in the plant milks with cinnamon and lemon peel for 35 minutes.",
+            "minutes": 35
+          },
+          {
+            "order": 2,
+            "text": "Stir in sugar at the end, let cool slightly and dust with cinnamon.",
+            "minutes": 5
+          }
+        ]
+      }
+    }
+  ]
+}
