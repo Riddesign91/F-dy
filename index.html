@@ -391,9 +391,13 @@
                     <p id="barModalSubtitle" class="text-xs text-[#492318]/75 dark:text-white/75">Máximo 10 platos por categoría</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="saveBarPresetBtn" class="px-3 py-1.5 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white text-xs font-bold cursor-pointer">Guardar carta</button>
-                    <button type="button" id="downloadBarImgBtn" class="px-3 py-1.5 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white text-xs font-bold cursor-pointer">Descargar imagen</button>
-                    <button type="button" id="copyBarBtn" class="px-3 py-1.5 rounded-xl bg-[#492318] text-white text-xs font-bold cursor-pointer">Copiar carta</button>
+                    <button type="button" id="toggleBarCleanModeBtn" class="px-3 py-1.5 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i id="barCleanModeIcon" class="ph ph-eye text-sm"></i>
+                        <span id="barCleanModeLabel">Vista limpia</span>
+                    </button>
+                    <button type="button" id="saveBarPresetBtn" class="bar-edit-control px-3 py-1.5 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white text-xs font-bold cursor-pointer">Guardar carta</button>
+                    <button type="button" id="downloadBarImgBtn" class="bar-edit-control px-3 py-1.5 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white text-xs font-bold cursor-pointer">Descargar imagen</button>
+                    <button type="button" id="copyBarBtn" class="bar-edit-control px-3 py-1.5 rounded-xl bg-[#492318] text-white text-xs font-bold cursor-pointer">Copiar carta</button>
                     <button type="button" id="closeBarModalBtn" class="p-2 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white cursor-pointer">
                         <i class="ph ph-x text-lg"></i>
                     </button>
@@ -434,6 +438,7 @@
         const BAR_MENU_KEY = 'fudy_bar_menu_v21';
         const BAR_PRESETS_KEY = 'fudy_bar_presets_v21';
         const PLANNER_KEY = 'fudy_weekly_planner_v21';
+        const PLANNER_LOCKS_KEY = 'fudy_weekly_planner_locks_v1';
         const SHOPPING_CHECKED_KEY = 'fudy_shopping_checked_v21';
         const LANG_KEY = 'fudy_lang_v21';
         const THEME_KEY = 'fudy_theme_mode_v1';
@@ -625,7 +630,7 @@
                 ],
                 stepsObj: [
                     { text: 'Dora los dados de tofu y añade las verduras cortadas.', minutes: 10 },
-                    { text: ' Incorpora la salsa de soja y saltea un par de minutos.', minutes: 5 }
+                    { text: 'Incorpora la salsa de soja y saltea un par de minutos.', minutes: 5 }
                 ]
             },
             {
@@ -686,6 +691,8 @@
                 steps_title: 'Elaboración paso a paso',
                 bar_title: 'Carta',
                 bar_subtitle: 'Máximo 10 platos por categoría',
+                bar_clean_on: 'Editar carta',
+                bar_clean_off: 'Vista limpia',
                 copy_bar: 'Copiar carta',
                 bar_copied: 'Carta copiada al portapapeles',
                 bar_limit: 'Máximo 10 platos permitidos en esta sección de la Carta',
@@ -769,6 +776,8 @@
                 steps_title: 'Step-by-step preparation',
                 bar_title: 'Menu Card',
                 bar_subtitle: 'Maximum 10 dishes per category',
+                bar_clean_on: 'Edit menu',
+                bar_clean_off: 'Clean view',
                 copy_bar: 'Copy menu',
                 bar_copied: 'Menu copied to clipboard',
                 bar_limit: 'Maximum 10 dishes allowed in this category',
@@ -1066,7 +1075,9 @@
         let pudyMeals = [];
         let barMenu = { desayuno: [], comida: [], merienda: [], cena: [], picoteo: [], postre: [] };
         let barPresets = [];
+        let isBarCleanMode = false;
         let weeklyPlanner = {};
+        let plannerLocks = {};
         let shoppingChecked = {};
 
         let currentLang = localStorage.getItem(LANG_KEY) || 'es';
@@ -1184,6 +1195,11 @@
             } catch (e) {}
 
             try {
+                const savedLocks = JSON.parse(localStorage.getItem(PLANNER_LOCKS_KEY));
+                if (savedLocks && typeof savedLocks === 'object') plannerLocks = savedLocks;
+            } catch (e) {}
+
+            try {
                 const savedChecked = JSON.parse(localStorage.getItem(SHOPPING_CHECKED_KEY));
                 if (savedChecked && typeof savedChecked === 'object') shoppingChecked = savedChecked;
             } catch (e) {}
@@ -1204,6 +1220,10 @@
 
         function savePlanner() {
             localStorage.setItem(PLANNER_KEY, JSON.stringify(weeklyPlanner));
+        }
+
+        function savePlannerLocks() {
+            localStorage.setItem(PLANNER_LOCKS_KEY, JSON.stringify(plannerLocks));
         }
 
         function saveShoppingChecked() {
@@ -1651,6 +1671,11 @@
         function renderBarPresetsBar() {
             const bar = document.getElementById('barPresetsBar');
             if (!bar) return;
+            if (isBarCleanMode) {
+                bar.classList.add('hidden');
+                return;
+            }
+            bar.classList.remove('hidden');
             if (!barPresets.length) {
                 bar.innerHTML = `<span class="text-xs text-[#492318]/65 dark:text-white/65">Cartas guardadas: ninguna todavía</span>`;
                 return;
@@ -1718,12 +1743,39 @@
 
         function renderBarModal() {
             document.getElementById('barModalTitle').textContent = t('bar_title');
-            document.getElementById('barModalSubtitle').textContent = t('bar_subtitle');
+            const subtitleEl = document.getElementById('barModalSubtitle');
+            subtitleEl.textContent = t('bar_subtitle');
+            subtitleEl.classList.toggle('hidden', isBarCleanMode);
             document.getElementById('copyBarBtn').textContent = t('copy_bar');
+
+            const cleanBtn = document.getElementById('toggleBarCleanModeBtn');
+            const cleanIcon = document.getElementById('barCleanModeIcon');
+            const cleanLabel = document.getElementById('barCleanModeLabel');
+            if (cleanBtn && cleanIcon && cleanLabel) {
+                cleanIcon.className = isBarCleanMode ? 'ph ph-pencil-simple text-sm' : 'ph ph-eye text-sm';
+                cleanLabel.textContent = isBarCleanMode ? t('bar_clean_on') : t('bar_clean_off');
+                cleanBtn.className = isBarCleanMode
+                    ? 'px-3 py-1.5 rounded-xl bg-[#492318] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer'
+                    : 'px-3 py-1.5 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318] dark:text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer';
+            }
+
+            document.querySelectorAll('.bar-edit-control').forEach(el => {
+                el.classList.toggle('hidden', isBarCleanMode);
+            });
+
             renderBarPresetsBar();
 
             const container = document.getElementById('barModalContent');
-            container.innerHTML = BAR_SECTIONS.map(sec => {
+            const sectionsToShow = isBarCleanMode
+                ? BAR_SECTIONS.filter(sec => (barMenu[sec] || []).length > 0)
+                : BAR_SECTIONS;
+
+            if (isBarCleanMode && sectionsToShow.length === 0) {
+                container.innerHTML = `<p class="text-sm text-center text-[#492318]/75 dark:text-white/75 py-8">${t('bar_empty_section')}</p>`;
+                return;
+            }
+
+            container.innerHTML = sectionsToShow.map(sec => {
                 const ids = barMenu[sec] || [];
                 const itemsHtml = ids.length === 0
                     ? `<p class="text-xs text-[#492318]/65 dark:text-white/60 italic">${t('bar_empty_section')}</p>`
@@ -1731,6 +1783,14 @@
                         const raw = fudyMeals.find(m => m.id === id);
                         if (!raw) return '';
                         const disp = resolveMealDisplay(raw);
+                        if (isBarCleanMode) {
+                            return `
+                                <div class="py-2.5 px-3.5 rounded-xl bg-[#fbf8f5] dark:bg-white/10">
+                                    <div class="text-sm font-bold text-[#492318] dark:text-white">${disp.name}</div>
+                                    <div class="text-xs text-[#492318]/75 dark:text-white/75 mt-0.5">${disp.desc}</div>
+                                </div>
+                            `;
+                        }
                         return `
                             <div class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl bg-[#fbf8f5] dark:bg-white/10">
                                 <span class="text-sm font-medium text-[#492318] dark:text-white">${disp.name}</span>
@@ -1739,11 +1799,15 @@
                         `;
                     }).join('');
 
+                const counterBadge = isBarCleanMode
+                    ? ''
+                    : `<span class="text-xs font-bold text-[#492318]/75 dark:text-white/75">${ids.length} / 10</span>`;
+
                 return `
                     <div class="border border-[#e4d6c8] dark:border-white/15 rounded-2xl p-4">
                         <div class="flex items-center justify-between mb-2">
-                            <h4 class="text-sm font-extrabold text-[#492318] dark:text-white">${I18N[currentLang].moments[sec]}</h4>
-                            <span class="text-xs font-bold text-[#492318]/75 dark:text-white/75">${ids.length} / 10</span>
+                            <h4 class="text-sm font-extrabold uppercase tracking-wide text-[#492318] dark:text-white">${I18N[currentLang].moments[sec]}</h4>
+                            ${counterBadge}
                         </div>
                         <div class="space-y-1.5">${itemsHtml}</div>
                     </div>
@@ -1815,6 +1879,10 @@
             `;
         }
 
+        function isSlotLocked(day, slot) {
+            return Boolean(plannerLocks[day] && plannerLocks[day][slot]);
+        }
+
         function renderPlannerModal() {
             document.getElementById('plannerModalTitle').textContent = t('planner_title');
             document.getElementById('autoFillWeekBtn').textContent = t('autofill_week');
@@ -1825,6 +1893,7 @@
                 const dayPlan = weeklyPlanner[day] || {};
                 const slotsHtml = SLOT_KEYS.map(slot => {
                     const dishId = dayPlan[slot] || '';
+                    const locked = isSlotLocked(day, slot);
                     const pool = fudyMeals.filter(m => m.moment === slot);
                     const listToUse = pool.length ? pool : fudyMeals;
                     const options = listToUse.map(m => {
@@ -1832,13 +1901,25 @@
                         return `<option value="${m.id}" ${dishId === m.id ? 'selected' : ''}>${disp.name}</option>`;
                     }).join('');
 
+                    const lockBtnClass = locked
+                        ? 'px-2 py-1.5 rounded-xl bg-[#492318] text-white border border-[#492318] text-xs font-bold cursor-pointer shrink-0'
+                        : 'px-2 py-1.5 rounded-xl bg-[#f4ece4] dark:bg-white/10 text-[#492318]/75 dark:text-white/75 border border-[#dccbc0] dark:border-white/15 hover:opacity-85 text-xs cursor-pointer shrink-0';
+
                     return `
                         <div class="flex flex-col gap-1">
-                            <label class="text-[11px] font-bold uppercase tracking-wider text-[#492318]/75 dark:text-white/70">${I18N[currentLang].slots[slot]}</label>
-                            <select data-plan-day="${day}" data-plan-slot="${slot}" class="w-full px-2.5 py-2 rounded-xl bg-[#fbf8f5] dark:bg-white/10 border border-[#dccbc0] dark:border-white/15 text-xs text-[#492318] dark:text-white">
-                                <option value="">—</option>
-                                ${options}
-                            </select>
+                            <div class="flex items-center justify-between">
+                                <label class="text-[11px] font-bold uppercase tracking-wider text-[#492318]/75 dark:text-white/70">${I18N[currentLang].slots[slot]}</label>
+                                ${locked ? '<span class="text-[10px] font-bold text-[#492318] dark:text-amber-200">Fijado</span>' : ''}
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <select data-plan-day="${day}" data-plan-slot="${slot}" ${locked ? 'disabled' : ''} class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-[#fbf8f5] dark:bg-white/10 border border-[#dccbc0] dark:border-white/15 text-xs text-[#492318] dark:text-white disabled:opacity-75">
+                                    <option value="">—</option>
+                                    ${options}
+                                </select>
+                                <button type="button" data-lock-day="${day}" data-lock-slot="${slot}" class="${lockBtnClass}" title="${locked ? 'Desbloquear plato' : 'Fijar plato para que no cambie al completar semana'}">
+                                    <i class="ph ${locked ? 'ph-lock-key' : 'ph-lock-key-open'} text-sm"></i>
+                                </button>
+                            </div>
                         </div>
                     `;
                 }).join('');
@@ -2201,7 +2282,12 @@
                 document.getElementById('barMenuModal').classList.remove('hidden');
             });
             document.getElementById('closeBarModalBtn').addEventListener('click', () => {
+                isBarCleanMode = false;
                 document.getElementById('barMenuModal').classList.add('hidden');
+            });
+            document.getElementById('toggleBarCleanModeBtn').addEventListener('click', () => {
+                isBarCleanMode = !isBarCleanMode;
+                renderBarModal();
             });
             document.getElementById('saveBarPresetBtn').addEventListener('click', () => {
                 const name = `Carta ${barPresets.length + 1} (${new Date().toLocaleDateString()})`;
@@ -2301,10 +2387,22 @@
                 weeklyPlanner[planDay][planSlot] = sel.value;
                 savePlanner();
             });
+            document.getElementById('plannerGrid').addEventListener('click', e => {
+                const lockBtn = e.target.closest('[data-lock-day]');
+                if (!lockBtn) return;
+                const { lockDay, lockSlot } = lockBtn.dataset;
+                if (!plannerLocks[lockDay]) plannerLocks[lockDay] = {};
+                const nextState = !plannerLocks[lockDay][lockSlot];
+                plannerLocks[lockDay][lockSlot] = nextState;
+                savePlannerLocks();
+                renderPlannerModal();
+                showToast(nextState ? 'Plato fijado en el menú semanal' : 'Plato desbloqueado');
+            });
             document.getElementById('autoFillWeekBtn').addEventListener('click', () => {
                 DAYS_KEYS.forEach(day => {
                     if (!weeklyPlanner[day]) weeklyPlanner[day] = {};
                     SLOT_KEYS.forEach(slot => {
+                        if (isSlotLocked(day, slot) && weeklyPlanner[day][slot]) return;
                         const pool = fudyMeals.filter(m => m.moment === slot);
                         const listToUse = pool.length ? pool : fudyMeals;
                         if (listToUse.length) {
@@ -2315,11 +2413,14 @@
                 });
                 savePlanner();
                 renderPlannerModal();
+                showToast('Huecos libres completados');
             });
             document.getElementById('clearWeekBtn').addEventListener('click', () => {
                 weeklyPlanner = {};
+                plannerLocks = {};
                 shoppingChecked = {};
                 savePlanner();
+                savePlannerLocks();
                 saveShoppingChecked();
                 renderPlannerModal();
             });
@@ -2372,5 +2473,3 @@
 </body>
 </html>
 ```[cite: 9]
-
-Guárdalo como `index.html` y ábrelo en tu navegador. ¿Sigue fallando algún botón o flujo en concreto al probarlo?
