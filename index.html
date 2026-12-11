@@ -722,23 +722,89 @@
 
         const DEFAULT_PUDY_MEALS = [];
 
+        const COUNTRY_STEM_ALIASES = {
+            'espana': ['Espana', 'España', 'Espa¤a'],
+            'estados unidos': ['Estados Unidos', 'Estados unidos', 'EE. UU.', 'EEUU'],
+            'lituania': ['Lituania', 'Lituani'],
+            'hungria': ['Hungria', 'Hungría', 'Hungria'],
+            'svalbard': ['Svalbard', 'Svalvard'],
+            'kirguistan': ['Kirguistan', 'Kirguistán'],
+            'republica democratica del congo': ['RD Congo', 'Republica Democratica del Congo'],
+            'bosnia y herzegovina': ['Bosnia', 'Bosnia y Herzegovina'],
+            'macedonia del norte': ['Macedonia', 'Macedonia del Norte'],
+            'emiratos arabes unidos': ['Emiratos Arabes', 'Emiratos Arabes Unidos'],
+            'guinea-bisau': ['Guinea Bissau', 'Guinea-Bisau'],
+            'san vicente y las granadinas': ['San Vicente y Granadinas', 'San Vicente y las Granadinas'],
+            'santo tome y principe': ['Santo Tome y Principe', 'Santo tome y Principe'],
+            'sierra leona': ['Sierra Leona', 'Sierra leona'],
+            'birmania': ['Myanmar', 'Birmania'],
+            'palaos': ['Palau', 'Palaos'],
+            'catar': ['Qatar', 'Catar'],
+            'botsuana': ['Botswana', 'Botsuana'],
+            'malaui': ['Malawi', 'Malaui'],
+            'suazilandia': ['Swazilandia', 'Suazilandia', Esuatini, Eswatini],
+            'zimbabue': ['Zimbabwe', 'Zimbabue'],
+            'corea del norte': ['Corea Norte', 'Corea del Norte'],
+            'corea del sur': ['Corea Sur', 'Corea del Sur']
+        };
+
         function normalizeCountryPhotoName(country) {
             return String(country || '')
                 .trim()
+                .replace(/¤/g, 'n')
                 .normalize('NFD')
                 .replace(/[\u0300-\u036f]/g, '')
                 .replace(/\s+/g, ' ');
         }
 
-        function getPhotoCandidates(country, isPlantBased) {
-            const base = normalizeCountryPhotoName(country);
-            if (!base) return [];
-            const nameWithVariant = isPlantBased ? `${base}V` : base;
-            const exts = ['jpg', 'jpeg', 'png', 'webp'];
-            const list = exts.map(ext => `photos/${nameWithVariant}.${ext}`);
-            if (isPlantBased) {
-                exts.forEach(ext => list.push(`photos/${base}.${ext}`));
+        function getCountryStemVariants(country) {
+            const normBase = normalizeCountryPhotoName(country);
+            if (!normBase) return [];
+            const key = normBase.toLowerCase();
+            const rawSet = new Set([
+                String(country || '').trim(),
+                normBase,
+                String(country || '').trim().replace(/ñ/g, '¤').replace(/Ñ/g, '¤')
+            ]);
+            if (COUNTRY_STEM_ALIASES[key]) {
+                COUNTRY_STEM_ALIASES[key].forEach(v => {
+                    rawSet.add(v);
+                    rawSet.add(normalizeCountryPhotoName(v));
+                });
             }
+            return Array.from(rawSet).filter(Boolean);
+        }
+
+        function getPhotoCandidates(country, isPlantBased) {
+            const stems = getCountryStemVariants(country);
+            if (!stems.length) return [];
+
+            const exts = ['jfif', 'jpg', 'jpeg', 'png', 'webp', 'JPG'];
+            const list = [];
+
+            const pushStemsWithExts = (targetStems) => {
+                targetStems.forEach(st => {
+                    exts.forEach(ext => {
+                        const path = `photos/${st}.${ext}`;
+                        if (!list.includes(path)) list.push(path);
+                    });
+                });
+            };
+
+            if (isPlantBased) {
+                const veganStems = [];
+                stems.forEach(st => {
+                    if (st.toLowerCase().endsWith('v')) {
+                        veganStems.push(st);
+                    } else {
+                        veganStems.push(`${st}V`);
+                        veganStems.push(`${st}v`);
+                    }
+                });
+                pushStemsWithExts(veganStems);
+            }
+
+            pushStemsWithExts(stems);
             return list;
         }
 
@@ -746,7 +812,16 @@
             const candidates = getPhotoCandidates(country, isPlantBased);
             if (!candidates.length) return '';
             const encoded = encodeURIComponent(JSON.stringify(candidates));
-            return `<img src="${candidates[0]}" data-photo-candidates="${encoded}" data-photo-idx="0" alt="${altText}" class="${className}" onload="this.classList.remove('hidden')" onerror="advanceRecipePhoto(this)">`;
+            const safeAlt = String(altText || '').replace(/"/g, '&quot;');
+            return `<img src="${candidates[0]}" data-photo-candidates="${encoded}" data-photo-idx="0" alt="${safeAlt}" class="${className} hidden" onload="handleRecipePhotoLoad(this)" onerror="advanceRecipePhoto(this)">`;
+        }
+
+        function handleRecipePhotoLoad(imgEl) {
+            if (imgEl && imgEl.naturalWidth > 0) {
+                imgEl.classList.remove('hidden');
+            } else {
+                advanceRecipePhoto(imgEl);
+            }
         }
 
         function advanceRecipePhoto(imgEl) {
@@ -756,7 +831,7 @@
                     imgEl.classList.add('hidden');
                     return;
                 }
-                const list = JSON.parse(raw);
+                const list = JSON.parse(decodeURIComponent(raw));
                 const nextIdx = (parseInt(imgEl.dataset.photoIdx || '0', 10) || 0) + 1;
                 if (nextIdx < list.length) {
                     imgEl.dataset.photoIdx = String(nextIdx);
@@ -765,7 +840,18 @@
                     imgEl.classList.add('hidden');
                 }
             } catch (e) {
-                imgEl.classList.add('hidden');
+                try {
+                    const list = JSON.parse(imgEl.dataset.photoCandidates || '[]');
+                    const nextIdx = (parseInt(imgEl.dataset.photoIdx || '0', 10) || 0) + 1;
+                    if (nextIdx < list.length) {
+                        imgEl.dataset.photoIdx = String(nextIdx);
+                        imgEl.src = list[nextIdx];
+                    } else {
+                        imgEl.classList.add('hidden');
+                    }
+                } catch (_) {
+                    imgEl.classList.add('hidden');
+                }
             }
         }
 
@@ -1474,7 +1560,7 @@
 
             const recipeModalPhoto = document.getElementById('recipeModalPhoto');
             if (recipeModalPhoto) {
-                recipeModalPhoto.addEventListener('load', () => recipeModalPhoto.classList.remove('hidden'));
+                recipeModalPhoto.addEventListener('load', () => handleRecipePhotoLoad(recipeModalPhoto));
                 recipeModalPhoto.addEventListener('error', () => advanceRecipePhoto(recipeModalPhoto));
             }
 
